@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String
+  password      String
+  role          String   @default("buyer") // buyer | supplier
+  isOnboarded   Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  buyerProfile  BuyerProfile?
+  supplierProfile SupplierProfile?
+  cartItems     CartItem[]
+  orders        Order[]
+}
+
+model BuyerProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  businessType      String   @default("")
+  industry          String   @default("")
+  categoriesOfInterest String  @default("[]")
+  preferredFabrics  String   @default("[]")
+  typicalOrderQty   String   @default("")
+  budgetRange       String   @default("")
+  additionalPrefs   String   @default("{}")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SupplierProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  businessName      String   @default("")
+  businessType      String   @default("")
+  contactInfo       String   @default("{}")
+  businessAddress   String   @default("{}")
+  operatingHours    String   @default("")
+  productCategories String   @default("[]")
+  fabricTypes       String   @default("[]")
+  minOrderQty       String   @default("")
+  additionalInfo    String   @default("{}")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products Product[]
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String   @default("")
+  image       String   @default("")
+  createdAt   DateTime @default(now())
+
+  products    Product[]
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  description   String   @default("")
+  price         Float
+  categoryId    String
+  supplierId    String
+  images        String   @default("[]")
+  colors        String   @default("[]")
+  specifications String  @default("{}")
+  stock         Int      @default(0)
+  moq           Int      @default(1)
+  isAvailable   Boolean  @default(true)
+  isFeatured    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  category      Category @relation(fields: [categoryId], references: [id])
+  supplier      SupplierProfile @relation(fields: [supplierId], references: [id])
+  orderItems    OrderItem[]
+  cartItems     CartItem[]
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id])
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  orderNumber   String   @unique
+  userId        String
+  status        String   @default("pending") // pending | accepted | preparing | ready | dispatched | completed
+  shippingInfo  String   @default("{}")
+  totalAmount   Float
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  productId   String
+  productName String   @default("")
+  quantity    Int
+  price       Float
+  createdAt   DateTime @default(now())
+
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product @relation(fields: [productId], references: [id])
+}
