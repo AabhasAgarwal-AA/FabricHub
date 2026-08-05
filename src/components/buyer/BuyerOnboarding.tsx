@@ -1,11 +1,8 @@
 'use client'
-
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Label } from '@/components/ui/label'
-
 import { useRouteStore } from '@/stores/routeStore'
 import { useAuthStore } from '@/stores/authStore'
 import { useMarketplaceStore } from '@/stores/marketplaceStore'
@@ -194,21 +191,21 @@ export default function BuyerOnboarding() {
   ]
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0a0a0a] px-4 py-8">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-8">
       <div className="w-full max-w-2xl">
         {/* Progress Bar */}
         <div className="mb-6">
           <div className="mb-2 flex items-center justify-between text-sm">
-            <span className="text-[#666]">
+            <span className="text-fh-text-muted">
               Step {step + 1} of {totalSteps}
             </span>
-            <span className="font-medium text-white">
+            <span className="font-medium text-fh-text">
               {stepTitles[step]}
             </span>
           </div>
-          <div className="h-2 bg-[#1a1a1a]">
+          <div className="h-2 bg-fh-elevated">
             <motion.div
-              className="h-full bg-white"
+              className="h-full bg-primary"
               initial={{ width: 0 }}
               animate={{
                 width: `${((step + 1) / totalSteps) * 100}%`,
@@ -222,19 +219,19 @@ export default function BuyerOnboarding() {
           {/* Step 0: Welcome */}
           {step === 0 && (
             <motion.div key="welcome" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardContent className="flex flex-col items-center py-10 text-center">
-                  <div className="mb-6 flex h-20 w-20 items-center justify-center bg-[#141414] border border-[#222]">
-                    <Handshake className="h-10 w-10 text-white" />
+                  <div className="mb-6 flex h-20 w-20 items-center justify-center bg-fh-surface border border-fh-border">
+                    <Handshake className="h-10 w-10 text-fh-text" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                  <h2 className="text-2xl font-bold text-fh-text sm:text-3xl">
                     Welcome, {user?.name || 'there'}!
                   </h2>
-                  <p className="mt-3 max-w-md text-[#888]">
+                  <p className="mt-3 max-w-md text-fh-text-secondary">
                     Let&apos;s set up your buyer profile so we can personalize your fabric
                     sourcing experience.
                   </p>
-                  <p className="mt-2 text-sm text-[#666]">
+                  <p className="mt-2 text-sm text-fh-text-muted">
                     This only takes a minute.
                   </p>
                 </CardContent>
@@ -245,13 +242,13 @@ export default function BuyerOnboarding() {
           {/* Step 1: Business Type */}
           {step === 1 && (
             <motion.div key="biz-type" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
-                    <Building2 className="h-5 w-5 text-[#888]" />
+                  <CardTitle className="flex items-center gap-2 text-fh-text">
+                    <Building2 className="h-5 w-5 text-fh-text-secondary" />
                     What type of business do you run?
                   </CardTitle>
-                  <CardDescription className="text-[#666]">
+                  <CardDescription className="text-fh-text-muted">
                     This helps us match you with the right suppliers.
                   </CardDescription>
                 </CardHeader>
@@ -263,25 +260,22 @@ export default function BuyerOnboarding() {
                         <button
                           key={bt.value}
                           onClick={() => update({ businessType: bt.value })}
-                          className={`flex items-center gap-3 border p-4 text-left transition-all ${
-                            data.businessType === bt.value
-                              ? 'border-white bg-white text-black'
-                              : 'border-[#333] text-[#888] hover:border-[#555]'
-                          }`}
+                          className={`flex items-center gap-3 border p-4 text-left transition-all ${data.businessType === bt.value
+                              ? 'border-primary bg-primary text-primary-foreground'
+                              : 'border-fh-input-border text-fh-text-secondary hover:border-foreground'
+                            }`}
                         >
                           <Icon
-                            className={`h-5 w-5 shrink-0 ${
-                              data.businessType === bt.value
-                                ? 'text-black'
-                                : 'text-[#666]'
-                            }`}
+                            className={`h-5 w-5 shrink-0 ${data.businessType === bt.value
+                                ? 'text-primary-foreground'
+                                : 'text-fh-text-muted'
+                              }`}
                           />
                           <span
-                            className={`text-sm font-medium ${
-                              data.businessType === bt.value
-                                ? 'text-black'
-                                : 'text-[#888]'
-                            }`}
+                            className={`text-sm font-medium ${data.businessType === bt.value
+                                ? 'text-primary-foreground'
+                                : 'text-fh-text-secondary'
+                              }`}
                           >
                             {bt.label}
                           </span>
@@ -297,10 +291,10 @@ export default function BuyerOnboarding() {
           {/* Step 2: Industry */}
           {step === 2 && (
             <motion.div key="industry" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
-                    <Factory className="h-5 w-5 text-[#888]" />
+                  <CardTitle className="flex items-center gap-2 text-fh-text">
+                    <Factory className="h-5 w-5 text-fh-text-secondary" />
                     Which industry do you primarily serve?
                   </CardTitle>
                 </CardHeader>
@@ -310,11 +304,10 @@ export default function BuyerOnboarding() {
                       <button
                         key={ind}
                         onClick={() => update({ industry: ind })}
-                        className={`border px-4 py-3 text-left text-sm font-medium transition-all ${
-                          data.industry === ind
-                            ? 'border-white bg-white text-black'
-                            : 'border-[#333] text-[#888] hover:border-[#555]'
-                        }`}
+                        className={`border px-4 py-3 text-left text-sm font-medium transition-all ${data.industry === ind
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-fh-input-border text-fh-text-secondary hover:border-foreground'
+                          }`}
                       >
                         {data.industry === ind && (
                           <Check className="mr-2 inline-block h-4 w-4" />
@@ -331,13 +324,13 @@ export default function BuyerOnboarding() {
           {/* Step 3: Preferred Categories */}
           {step === 3 && (
             <motion.div key="categories" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
-                    <Layers className="h-5 w-5 text-[#888]" />
+                  <CardTitle className="flex items-center gap-2 text-fh-text">
+                    <Layers className="h-5 w-5 text-fh-text-secondary" />
                     Which categories interest you?
                   </CardTitle>
-                  <CardDescription className="text-[#666]">
+                  <CardDescription className="text-fh-text-muted">
                     Select all that apply. We&apos;ll show relevant products first.
                   </CardDescription>
                 </CardHeader>
@@ -345,46 +338,44 @@ export default function BuyerOnboarding() {
                   <div className="flex flex-wrap gap-2">
                     {categories.length > 0
                       ? categories.map((cat) => {
-                          const selected = data.preferredCategories.includes(cat.slug)
-                          return (
-                            <button
-                              key={cat.id}
-                              onClick={() =>
-                                toggleItem('preferredCategories', cat.slug)
-                              }
-                              className={`border px-4 py-2 text-sm font-medium transition-all ${
-                                selected
-                                  ? 'border-white bg-white text-black'
-                                  : 'border-[#333] text-[#888] hover:border-[#555]'
+                        const selected = data.preferredCategories.includes(cat.slug)
+                        return (
+                          <button
+                            key={cat.id}
+                            onClick={() =>
+                              toggleItem('preferredCategories', cat.slug)
+                            }
+                            className={`border px-4 py-2 text-sm font-medium transition-all ${selected
+                                ? 'border-primary bg-primary text-primary-foreground'
+                                : 'border-fh-input-border text-fh-text-secondary hover:border-foreground'
                               }`}
-                            >
-                              {selected && <Check className="mr-1.5 inline-block h-3.5 w-3.5" />}
-                              {cat.name}
-                            </button>
-                          )
-                        })
+                          >
+                            {selected && <Check className="mr-1.5 inline-block h-3.5 w-3.5" />}
+                            {cat.name}
+                          </button>
+                        )
+                      })
                       : Array.from({ length: 6 }).map((_, i) => {
-                          const name = [
-                            'Cotton', 'Silk', 'Linen', 'Wool', 'Synthetic', 'Blends',
-                          ][i]
-                          const selected = data.preferredCategories.includes(name)
-                          return (
-                            <button
-                              key={name}
-                              onClick={() =>
-                                toggleItem('preferredCategories', name)
-                              }
-                              className={`border px-4 py-2 text-sm font-medium transition-all ${
-                                selected
-                                  ? 'border-white bg-white text-black'
-                                  : 'border-[#333] text-[#888] hover:border-[#555]'
+                        const name = [
+                          'Cotton', 'Silk', 'Linen', 'Wool', 'Synthetic', 'Blends',
+                        ][i]
+                        const selected = data.preferredCategories.includes(name)
+                        return (
+                          <button
+                            key={name}
+                            onClick={() =>
+                              toggleItem('preferredCategories', name)
+                            }
+                            className={`border px-4 py-2 text-sm font-medium transition-all ${selected
+                                ? 'border-primary bg-primary text-primary-foreground'
+                                : 'border-fh-input-border text-fh-text-secondary hover:border-foreground'
                               }`}
-                            >
-                              {selected && <Check className="mr-1.5 inline-block h-3.5 w-3.5" />}
-                              {name}
-                            </button>
-                          )
-                        })}
+                          >
+                            {selected && <Check className="mr-1.5 inline-block h-3.5 w-3.5" />}
+                            {name}
+                          </button>
+                        )
+                      })}
                   </div>
                 </CardContent>
               </Card>
@@ -394,13 +385,13 @@ export default function BuyerOnboarding() {
           {/* Step 4: Fabric Types */}
           {step === 4 && (
             <motion.div key="fabrics" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
-                    <Shirt className="h-5 w-5 text-[#888]" />
+                  <CardTitle className="flex items-center gap-2 text-fh-text">
+                    <Shirt className="h-5 w-5 text-fh-text-secondary" />
                     What fabric types do you work with?
                   </CardTitle>
-                  <CardDescription className="text-[#666]">Select all that apply.</CardDescription>
+                  <CardDescription className="text-fh-text-muted">Select all that apply.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
@@ -412,11 +403,10 @@ export default function BuyerOnboarding() {
                           onClick={() =>
                             toggleItem('preferredFabricTypes', ft)
                           }
-                          className={`border px-4 py-2 text-sm font-medium transition-all ${
-                            selected
-                              ? 'border-white bg-white text-black'
-                              : 'border-[#333] text-[#888] hover:border-[#555]'
-                          }`}
+                          className={`border px-4 py-2 text-sm font-medium transition-all ${selected
+                              ? 'border-primary bg-primary text-primary-foreground'
+                              : 'border-fh-input-border text-fh-text-secondary hover:border-foreground'
+                            }`}
                         >
                           {selected && <Check className="mr-1.5 inline-block h-3.5 w-3.5" />}
                           {ft}
@@ -432,10 +422,10 @@ export default function BuyerOnboarding() {
           {/* Step 5: Typical Order Quantity */}
           {step === 5 && (
             <motion.div key="qty" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
-                    <Package className="h-5 w-5 text-[#888]" />
+                  <CardTitle className="flex items-center gap-2 text-fh-text">
+                    <Package className="h-5 w-5 text-fh-text-secondary" />
                     What&apos;s your typical order quantity?
                   </CardTitle>
                 </CardHeader>
@@ -447,11 +437,10 @@ export default function BuyerOnboarding() {
                         onClick={() =>
                           update({ typicalOrderQuantity: oq.value })
                         }
-                        className={`border px-4 py-4 text-center text-sm font-medium transition-all ${
-                          data.typicalOrderQuantity === oq.value
-                            ? 'border-white bg-white text-black'
-                            : 'border-[#333] text-[#888] hover:border-[#555]'
-                        }`}
+                        className={`border px-4 py-4 text-center text-sm font-medium transition-all ${data.typicalOrderQuantity === oq.value
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-fh-input-border text-fh-text-secondary hover:border-foreground'
+                          }`}
                       >
                         {data.typicalOrderQuantity === oq.value && (
                           <Check className="mb-1 mx-auto h-5 w-5" />
@@ -468,10 +457,10 @@ export default function BuyerOnboarding() {
           {/* Step 6: Budget Range */}
           {step === 6 && (
             <motion.div key="budget" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
-                    <DollarSign className="h-5 w-5 text-[#888]" />
+                  <CardTitle className="flex items-center gap-2 text-fh-text">
+                    <DollarSign className="h-5 w-5 text-fh-text-secondary" />
                     What&apos;s your typical budget range per order?
                   </CardTitle>
                 </CardHeader>
@@ -481,11 +470,10 @@ export default function BuyerOnboarding() {
                       <button
                         key={br.value}
                         onClick={() => update({ budgetRange: br.value })}
-                        className={`border px-4 py-4 text-center text-sm font-medium transition-all ${
-                          data.budgetRange === br.value
-                            ? 'border-white bg-white text-black'
-                            : 'border-[#333] text-[#888] hover:border-[#555]'
-                        }`}
+                        className={`border px-4 py-4 text-center text-sm font-medium transition-all ${data.budgetRange === br.value
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-fh-input-border text-fh-text-secondary hover:border-foreground'
+                          }`}
                       >
                         {data.budgetRange === br.value && (
                           <Check className="mb-1 mx-auto h-5 w-5" />
@@ -504,14 +492,14 @@ export default function BuyerOnboarding() {
         <div className="mt-6 flex items-center justify-between">
           <Button
             variant="ghost"
-            className="border border-[#333] text-[#888] hover:text-white hover:bg-white/5"
+            className="border border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
             onClick={handleBack}
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             {step === 0 ? 'Skip' : 'Back'}
           </Button>
           <Button
-            className="bg-white text-black hover:bg-[#e0e0e0]"
+            className="bg-primary text-primary-foreground hover:opacity-90"
             disabled={step > 0 && !canNext()}
             onClick={handleNext}
           >

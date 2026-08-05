@@ -1,18 +1,7 @@
 'use client'
-
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { useRouteStore } from '@/stores/routeStore'
 import { useAuthStore } from '@/stores/authStore'
@@ -114,7 +103,7 @@ export default function AuthForms() {
         {/* Back button */}
         <Button
           variant="ghost"
-          className="mb-4 -ml-2 text-[#666] hover:text-white"
+          className="mb-4 -ml-2 text-fh-text-muted hover:text-fh-text"
           onClick={goBack}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -123,15 +112,15 @@ export default function AuthForms() {
 
         <AnimatePresence mode="wait">
           <motion.div key={isLogin ? 'login' : 'register'} {...fadeIn}>
-            <div className="border border-[#222] bg-[#141414] p-8">
+            <div className="border border-fh-border bg-fh-surface p-8">
               <div className="mb-6 text-center">
                 <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center">
-                  <Scissors className="h-5 w-5 text-[#888]" />
+                  <Scissors className="h-5 w-5 text-fh-text-secondary" />
                 </div>
-                <h2 className="text-xl font-semibold text-white">
+                <h2 className="text-xl font-semibold text-fh-text">
                   {isLogin ? 'Sign In' : 'Create Account'}
                 </h2>
-                <p className="mt-1 text-sm text-[#888]">
+                <p className="mt-1 text-sm text-fh-text-secondary">
                   {isLogin
                     ? 'Sign in to your FabricHub account'
                     : 'Join FabricHub to start sourcing quality fabrics'}
@@ -142,18 +131,17 @@ export default function AuthForms() {
                 {/* Role Selection (register only) */}
                 {!isLogin && (
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-[#aaa]">
+                    <label className="mb-1.5 block text-sm font-medium text-fh-text-muted">
                       I am a
                     </label>
                     <div className="mt-1.5 grid grid-cols-2 gap-3">
                       <button
                         type="button"
                         onClick={() => setRole('buyer')}
-                        className={`flex items-center justify-center gap-2 border border-[#333] px-4 py-3 text-sm font-medium transition-all ${
-                          role === 'buyer'
-                            ? 'bg-white text-black'
-                            : 'bg-[#1a1a1a] text-[#888]'
-                        }`}
+                        className={`flex items-center justify-center gap-2 border border-fh-input-border px-4 py-3 text-sm font-medium transition-all ${role === 'buyer'
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-fh-elevated text-fh-text-secondary'
+                          }`}
                       >
                         {role === 'buyer' && <Check className="h-4 w-4" />}
                         Buyer
@@ -161,11 +149,10 @@ export default function AuthForms() {
                       <button
                         type="button"
                         onClick={() => setRole('supplier')}
-                        className={`flex items-center justify-center gap-2 border border-[#333] px-4 py-3 text-sm font-medium transition-all ${
-                          role === 'supplier'
-                            ? 'bg-white text-black'
-                            : 'bg-[#1a1a1a] text-[#888]'
-                        }`}
+                        className={`flex items-center justify-center gap-2 border border-fh-input-border px-4 py-3 text-sm font-medium transition-all ${role === 'supplier'
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-fh-elevated text-fh-text-secondary'
+                          }`}
                       >
                         {role === 'supplier' && <Check className="h-4 w-4" />}
                         Supplier
@@ -179,7 +166,7 @@ export default function AuthForms() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="mb-1.5 block text-sm font-medium text-[#aaa]"
+                      className="mb-1.5 block text-sm font-medium text-fh-text-muted"
                     >
                       Full Name
                     </label>
@@ -188,12 +175,11 @@ export default function AuthForms() {
                       placeholder="John Doe"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className={`h-11 w-full border bg-[#1a1a1a] px-3 text-sm text-white placeholder-[#555] outline-none transition-colors focus:border-[#555] ${
-                        errors.name ? 'border-red-400' : 'border-[#333]'
-                      }`}
+                      className={`h-11 w-full border bg-fh-elevated px-3 text-sm text-fh-text placeholder:text-fh-text-tertiary outline-none transition-colors focus:border-ring ${errors.name ? 'border-fh-status-error' : 'border-fh-input-border'
+                        }`}
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs text-red-400">{errors.name}</p>
+                      <p className="mt-1 text-xs text-fh-status-error">{errors.name}</p>
                     )}
                   </div>
                 )}
@@ -202,7 +188,7 @@ export default function AuthForms() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-1.5 block text-sm font-medium text-[#aaa]"
+                    className="mb-1.5 block text-sm font-medium text-fh-text-muted"
                   >
                     Email
                   </label>
@@ -212,12 +198,11 @@ export default function AuthForms() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className={`h-11 w-full border bg-[#1a1a1a] px-3 text-sm text-white placeholder-[#555] outline-none transition-colors focus:border-[#555] ${
-                      errors.email ? 'border-red-400' : 'border-[#333]'
-                    }`}
+                    className={`h-11 w-full border bg-fh-elevated px-3 text-sm text-fh-text placeholder:text-fh-text-tertiary outline-none transition-colors focus:border-ring ${errors.email ? 'border-fh-status-error' : 'border-fh-input-border'
+                      }`}
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-400">{errors.email}</p>
+                    <p className="mt-1 text-xs text-fh-status-error">{errors.email}</p>
                   )}
                 </div>
 
@@ -225,7 +210,7 @@ export default function AuthForms() {
                 <div>
                   <label
                     htmlFor="password"
-                    className="mb-1.5 block text-sm font-medium text-[#aaa]"
+                    className="mb-1.5 block text-sm font-medium text-fh-text-muted"
                   >
                     Password
                   </label>
@@ -236,14 +221,13 @@ export default function AuthForms() {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className={`h-11 w-full border bg-[#1a1a1a] px-3 pr-10 text-sm text-white placeholder-[#555] outline-none transition-colors focus:border-[#555] ${
-                        errors.password ? 'border-red-400' : 'border-[#333]'
-                      }`}
+                      className={`h-11 w-full border bg-fh-elevated px-3 pr-10 text-sm text-fh-text placeholder:text-fh-text-tertiary outline-none transition-colors focus:border-ring ${errors.password ? 'border-fh-status-error' : 'border-fh-input-border'
+                        }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666] hover:text-[#999]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-fh-text-muted hover:text-fh-text-muted"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -253,7 +237,7 @@ export default function AuthForms() {
                     </button>
                   </div>
                   {errors.password && (
-                    <p className="mt-1 text-xs text-red-400">{errors.password}</p>
+                    <p className="mt-1 text-xs text-fh-status-error">{errors.password}</p>
                   )}
                 </div>
 
@@ -262,7 +246,7 @@ export default function AuthForms() {
                   <div>
                     <label
                       htmlFor="confirmPassword"
-                      className="mb-1.5 block text-sm font-medium text-[#aaa]"
+                      className="mb-1.5 block text-sm font-medium text-fh-text-muted"
                     >
                       Confirm Password
                     </label>
@@ -272,12 +256,11 @@ export default function AuthForms() {
                       placeholder="••••••••"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className={`h-11 w-full border bg-[#1a1a1a] px-3 text-sm text-white placeholder-[#555] outline-none transition-colors focus:border-[#555] ${
-                        errors.confirmPassword ? 'border-red-400' : 'border-[#333]'
-                      }`}
+                      className={`h-11 w-full border bg-fh-elevated px-3 text-sm text-fh-text placeholder:text-fh-text-tertiary outline-none transition-colors focus:border-ring ${errors.confirmPassword ? 'border-fh-status-error' : 'border-fh-input-border'
+                        }`}
                     />
                     {errors.confirmPassword && (
-                      <p className="mt-1 text-xs text-red-400">
+                      <p className="mt-1 text-xs text-fh-status-error">
                         {errors.confirmPassword}
                       </p>
                     )}
@@ -289,7 +272,7 @@ export default function AuthForms() {
                   type="button"
                   disabled={loading}
                   onClick={handleSubmit}
-                  className="flex h-11 w-full items-center justify-center bg-white text-sm font-semibold text-black transition-colors hover:bg-[#e0e0e0] disabled:opacity-50"
+                  className="flex h-11 w-full items-center justify-center bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-fh-hover-strong disabled:opacity-50"
                 >
                   {loading ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -302,8 +285,8 @@ export default function AuthForms() {
                 </button>
 
                 {/* Toggle */}
-                <div className="border-t border-[#222] pt-4">
-                  <p className="text-center text-sm text-[#888]">
+                <div className="border-t border-fh-border pt-4">
+                  <p className="text-center text-sm text-fh-text-secondary">
                     {isLogin
                       ? "Don't have an account?"
                       : 'Already have an account?'}{' '}
@@ -312,7 +295,7 @@ export default function AuthForms() {
                         setIsLogin(!isLogin)
                         setErrors({})
                       }}
-                      className="font-medium text-white hover:underline"
+                      className="font-medium text-fh-text hover:underline"
                     >
                       {isLogin ? 'Sign up' : 'Sign in'}
                     </button>

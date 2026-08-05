@@ -1,10 +1,8 @@
 'use client'
-
 import { useEffect, useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -322,16 +320,16 @@ export default function SupplierInventory() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-[#888] hover:text-white hover:bg-white/5"
+                className="text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                 onClick={() => navigate('supplier-dashboard')}
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
               <div>
-                <h1 className="text-2xl font-bold text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-fh-text sm:text-3xl">
                   Inventory
                 </h1>
-                <p className="mt-1 text-[#888]">
+                <p className="mt-1 text-fh-text-secondary">
                   Manage your fabric products
                 </p>
               </div>
@@ -340,28 +338,28 @@ export default function SupplierInventory() {
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <DialogTrigger asChild>
                 <Button
-                  className="bg-white text-black hover:bg-[#e0e0e0]"
+                  className="bg-primary text-primary-foreground hover:opacity-90"
                   onClick={openNewDialog}
                 >
                   <Plus className="mr-2 h-4 w-4" />
                   Add Product
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-[#141414] border-[#222] max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+              <DialogContent className="bg-fh-surface border-fh-border max-h-[90vh] overflow-y-auto sm:max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle className="text-white">
+                  <DialogTitle className="text-fh-text">
                     {editingSlug ? 'Edit Product' : 'Add New Product'}
                   </DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 pt-2">
                   {/* Name */}
                   <div className="space-y-2">
-                    <Label htmlFor="prod-name" className="text-[#888]">Product Name *</Label>
+                    <Label htmlFor="prod-name" className="text-fh-text-secondary">Product Name *</Label>
                     <Input
                       id="prod-name"
                       placeholder="e.g., Premium Cotton Poplin"
                       value={form.name}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => {
                         setForm((prev) => ({
                           ...prev,
@@ -376,30 +374,30 @@ export default function SupplierInventory() {
 
                   {/* Slug */}
                   <div className="space-y-2">
-                    <Label htmlFor="prod-slug" className="text-[#888]">Slug</Label>
+                    <Label htmlFor="prod-slug" className="text-fh-text-secondary">Slug</Label>
                     <Input
                       id="prod-slug"
                       placeholder="auto-generated-from-name"
                       value={form.slug}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, slug: e.target.value }))
                       }
                     />
-                    <p className="text-xs text-[#666]">
+                    <p className="text-xs text-fh-text-muted">
                       Auto-generated from name. Edit only if needed.
                     </p>
                   </div>
 
                   {/* Description */}
                   <div className="space-y-2">
-                    <Label htmlFor="prod-desc" className="text-[#888]">Description</Label>
+                    <Label htmlFor="prod-desc" className="text-fh-text-secondary">Description</Label>
                     <Textarea
                       id="prod-desc"
                       placeholder="Describe your fabric..."
                       rows={3}
                       value={form.description}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) =>
                         setForm((prev) => ({
                           ...prev,
@@ -412,7 +410,7 @@ export default function SupplierInventory() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     {/* Price */}
                     <div className="space-y-2">
-                      <Label htmlFor="prod-price" className="text-[#888]">Price per Yard ($) *</Label>
+                      <Label htmlFor="prod-price" className="text-fh-text-secondary">Price per Yard ($) *</Label>
                       <Input
                         id="prod-price"
                         type="number"
@@ -420,7 +418,7 @@ export default function SupplierInventory() {
                         min="0"
                         placeholder="0.00"
                         value={form.price}
-                        className="bg-[#1a1a1a] border-[#333] text-white"
+                        className="bg-fh-elevated border-fh-input-border text-fh-text"
                         onChange={(e) =>
                           setForm((prev) => ({ ...prev, price: e.target.value }))
                         }
@@ -429,14 +427,14 @@ export default function SupplierInventory() {
 
                     {/* Category */}
                     <div className="space-y-2">
-                      <Label className="text-[#888]">Category *</Label>
+                      <Label className="text-fh-text-secondary">Category *</Label>
                       <Select
                         value={form.categoryId}
                         onValueChange={(val) =>
                           setForm((prev) => ({ ...prev, categoryId: val }))
                         }
                       >
-                        <SelectTrigger className="bg-[#1a1a1a] border-[#333] text-white">
+                        <SelectTrigger className="bg-fh-elevated border-fh-input-border text-fh-text">
                           <SelectValue placeholder="Select category" />
                         </SelectTrigger>
                         <SelectContent>
@@ -453,14 +451,14 @@ export default function SupplierInventory() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     {/* Stock */}
                     <div className="space-y-2">
-                      <Label htmlFor="prod-stock" className="text-[#888]">Stock (yards)</Label>
+                      <Label htmlFor="prod-stock" className="text-fh-text-secondary">Stock (yards)</Label>
                       <Input
                         id="prod-stock"
                         type="number"
                         min="0"
                         placeholder="0"
                         value={form.stock}
-                        className="bg-[#1a1a1a] border-[#333] text-white"
+                        className="bg-fh-elevated border-fh-input-border text-fh-text"
                         onChange={(e) =>
                           setForm((prev) => ({ ...prev, stock: e.target.value }))
                         }
@@ -469,14 +467,14 @@ export default function SupplierInventory() {
 
                     {/* MOQ */}
                     <div className="space-y-2">
-                      <Label htmlFor="prod-moq" className="text-[#888]">Min. Order Qty (yards)</Label>
+                      <Label htmlFor="prod-moq" className="text-fh-text-secondary">Min. Order Qty (yards)</Label>
                       <Input
                         id="prod-moq"
                         type="number"
                         min="1"
                         placeholder="1"
                         value={form.moq}
-                        className="bg-[#1a1a1a] border-[#333] text-white"
+                        className="bg-fh-elevated border-fh-input-border text-fh-text"
                         onChange={(e) =>
                           setForm((prev) => ({ ...prev, moq: e.target.value }))
                         }
@@ -486,9 +484,9 @@ export default function SupplierInventory() {
 
                   {/* Images */}
                   <div className="space-y-2">
-                    <Label htmlFor="prod-images" className="text-[#888]">
+                    <Label htmlFor="prod-images" className="text-fh-text-secondary">
                       Image URLs{' '}
-                      <span className="font-normal text-[#666]">
+                      <span className="font-normal text-fh-text-muted">
                         (comma-separated)
                       </span>
                     </Label>
@@ -496,7 +494,7 @@ export default function SupplierInventory() {
                       id="prod-images"
                       placeholder="https://example.com/image1.jpg, https://..."
                       value={form.images}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, images: e.target.value }))
                       }
@@ -505,9 +503,9 @@ export default function SupplierInventory() {
 
                   {/* Colors */}
                   <div className="space-y-2">
-                    <Label htmlFor="prod-colors" className="text-[#888]">
+                    <Label htmlFor="prod-colors" className="text-fh-text-secondary">
                       Colors{' '}
-                      <span className="font-normal text-[#666]">
+                      <span className="font-normal text-fh-text-muted">
                         (comma-separated)
                       </span>
                     </Label>
@@ -515,7 +513,7 @@ export default function SupplierInventory() {
                       id="prod-colors"
                       placeholder="Red, Blue, Green"
                       value={form.colors}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, colors: e.target.value }))
                       }
@@ -525,12 +523,12 @@ export default function SupplierInventory() {
                   {/* Specifications */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <Label className="text-[#888]">Specifications</Label>
+                      <Label className="text-fh-text-secondary">Specifications</Label>
                       <Button
                         type="button"
                         variant="ghost"
                         size="sm"
-                        className="h-7 text-xs text-[#888] hover:text-white hover:bg-white/5"
+                        className="h-7 text-xs text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                         onClick={addSpec}
                       >
                         <PlusCircle className="mr-1 h-3.5 w-3.5" />
@@ -546,7 +544,7 @@ export default function SupplierInventory() {
                             onChange={(e) =>
                               updateSpec(idx, 'key', e.target.value)
                             }
-                            className="flex-1 bg-[#1a1a1a] border-[#333] text-white"
+                            className="flex-1 bg-fh-elevated border-fh-input-border text-fh-text"
                           />
                           <Input
                             placeholder="Value (e.g., 58 inches)"
@@ -554,14 +552,14 @@ export default function SupplierInventory() {
                             onChange={(e) =>
                               updateSpec(idx, 'value', e.target.value)
                             }
-                            className="flex-1 bg-[#1a1a1a] border-[#333] text-white"
+                            className="flex-1 bg-fh-elevated border-fh-input-border text-fh-text"
                           />
                           {form.specifications.length > 1 && (
                             <Button
                               type="button"
                               variant="ghost"
                               size="icon"
-                              className="h-9 w-9 shrink-0 text-[#666] hover:text-red-400 hover:bg-white/5"
+                              className="h-9 w-9 shrink-0 text-fh-text-muted hover:text-fh-status-error hover:bg-fh-hover"
                               onClick={() => removeSpec(idx)}
                             >
                               <X className="h-4 w-4" />
@@ -573,12 +571,12 @@ export default function SupplierInventory() {
                   </div>
 
                   {/* Available Switch */}
-                  <div className="flex items-center justify-between border border-[#333] p-4">
+                  <div className="flex items-center justify-between border border-fh-input-border p-4">
                     <div>
-                      <Label className="text-sm font-medium text-white">
+                      <Label className="text-sm font-medium text-fh-text">
                         Available
                       </Label>
-                      <p className="text-xs text-[#666]">
+                      <p className="text-xs text-fh-text-muted">
                         Product will be visible to buyers
                       </p>
                     </div>
@@ -590,20 +588,20 @@ export default function SupplierInventory() {
                     />
                   </div>
 
-                  <Separator className="bg-[#222]" />
+                  <Separator className="bg-fh-separator" />
 
                   {/* Actions */}
                   <div className="flex justify-end gap-3">
                     <Button
                       variant="outline"
-                      className="border-[#333] text-[#888] hover:text-white hover:bg-white/5"
+                      className="border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                       onClick={() => setDialogOpen(false)}
                       disabled={saving}
                     >
                       Cancel
                     </Button>
                     <Button
-                      className="bg-white text-black hover:bg-[#e0e0e0]"
+                      className="bg-primary text-primary-foreground hover:opacity-90"
                       onClick={handleSave}
                       disabled={saving}
                     >
@@ -627,15 +625,15 @@ export default function SupplierInventory() {
           {loading ? (
             <div className="space-y-4">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Card key={i} className="bg-[#141414] border border-[#222]">
+                <Card key={i} className="bg-fh-surface border border-fh-border">
                   <CardContent className="p-4">
                     <div className="flex items-center gap-4">
-                      <Skeleton className="h-16 w-16 bg-[#1a1a1a]" />
+                      <Skeleton className="h-16 w-16 bg-fh-elevated" />
                       <div className="flex-1 space-y-2">
-                        <Skeleton className="h-4 w-48 bg-[#1a1a1a]" />
-                        <Skeleton className="h-3 w-32 bg-[#1a1a1a]" />
+                        <Skeleton className="h-4 w-48 bg-fh-elevated" />
+                        <Skeleton className="h-3 w-32 bg-fh-elevated" />
                       </div>
-                      <Skeleton className="h-8 w-24 bg-[#1a1a1a]" />
+                      <Skeleton className="h-8 w-24 bg-fh-elevated" />
                     </div>
                   </CardContent>
                 </Card>
@@ -643,19 +641,19 @@ export default function SupplierInventory() {
             </div>
           ) : products.length === 0 ? (
             <motion.div variants={fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardContent className="flex flex-col items-center py-16">
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center bg-[#1a1a1a]">
-                    <Package className="h-8 w-8 text-[#666]" />
+                  <div className="mb-4 flex h-16 w-16 items-center justify-center bg-fh-elevated">
+                    <Package className="h-8 w-8 text-fh-text-muted" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white">
+                  <h3 className="text-lg font-semibold text-fh-text">
                     No products yet
                   </h3>
-                  <p className="mt-1 text-sm text-[#888]">
+                  <p className="mt-1 text-sm text-fh-text-secondary">
                     Add your first fabric product to get started.
                   </p>
                   <Button
-                    className="mt-4 bg-white text-black hover:bg-[#e0e0e0]"
+                    className="mt-4 bg-primary text-primary-foreground hover:opacity-90"
                     onClick={openNewDialog}
                   >
                     <Plus className="mr-2 h-4 w-4" />
@@ -668,27 +666,27 @@ export default function SupplierInventory() {
             <>
               {/* Desktop Table */}
               <div className="hidden md:block">
-                <Card className="bg-[#141414] border border-[#222] overflow-hidden">
+                <Card className="bg-fh-surface border border-fh-border overflow-hidden">
                   <Table>
                     <TableHeader>
-                      <TableRow className="bg-[#1a1a1a] hover:bg-[#1a1a1a] border-b border-[#1a1a1a]">
-                        <TableHead className="text-[#888] text-xs uppercase tracking-wide">Image</TableHead>
-                        <TableHead className="text-[#888] text-xs uppercase tracking-wide">Name</TableHead>
-                        <TableHead className="text-[#888] text-xs uppercase tracking-wide">Category</TableHead>
-                        <TableHead className="text-[#888] text-xs uppercase tracking-wide text-right">Price</TableHead>
-                        <TableHead className="text-[#888] text-xs uppercase tracking-wide text-right">Stock</TableHead>
-                        <TableHead className="text-[#888] text-xs uppercase tracking-wide">Status</TableHead>
-                        <TableHead className="text-[#888] text-xs uppercase tracking-wide text-right">Actions</TableHead>
+                      <TableRow className="bg-fh-elevated hover:bg-fh-elevated border-b border-border">
+                        <TableHead className="text-fh-text-secondary text-xs uppercase tracking-wide">Image</TableHead>
+                        <TableHead className="text-fh-text-secondary text-xs uppercase tracking-wide">Name</TableHead>
+                        <TableHead className="text-fh-text-secondary text-xs uppercase tracking-wide">Category</TableHead>
+                        <TableHead className="text-fh-text-secondary text-xs uppercase tracking-wide text-right">Price</TableHead>
+                        <TableHead className="text-fh-text-secondary text-xs uppercase tracking-wide text-right">Stock</TableHead>
+                        <TableHead className="text-fh-text-secondary text-xs uppercase tracking-wide">Status</TableHead>
+                        <TableHead className="text-fh-text-secondary text-xs uppercase tracking-wide text-right">Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {products.map((product) => (
                         <TableRow
                           key={product.id}
-                          className="border-b border-[#1a1a1a] hover:bg-white/5"
+                          className="border-b border-border hover:bg-fh-hover"
                         >
                           <TableCell>
-                            <div className="h-12 w-12 overflow-hidden bg-[#1a1a1a]">
+                            <div className="h-12 w-12 overflow-hidden bg-fh-elevated">
                               {product.images?.[0] ? (
                                 <img
                                   src={product.images[0]}
@@ -697,41 +695,40 @@ export default function SupplierInventory() {
                                 />
                               ) : (
                                 <div className="flex h-full w-full items-center justify-center">
-                                  <Scissors className="h-5 w-5 text-[#666]" />
+                                  <Scissors className="h-5 w-5 text-fh-text-muted" />
                                 </div>
                               )}
                             </div>
                           </TableCell>
                           <TableCell>
                             <div>
-                              <p className="font-medium text-white line-clamp-1">
+                              <p className="font-medium text-fh-text line-clamp-1">
                                 {product.name}
                               </p>
-                              <p className="text-xs text-[#666] line-clamp-1">
+                              <p className="text-xs text-fh-text-muted line-clamp-1">
                                 {product.slug}
                               </p>
                             </div>
                           </TableCell>
-                          <TableCell className="text-sm text-[#888]">
+                          <TableCell className="text-sm text-fh-text-secondary">
                             {product.categoryName || 'N/A'}
                           </TableCell>
-                          <TableCell className="text-right font-medium text-white">
+                          <TableCell className="text-right font-medium text-fh-text">
                             {formatCurrency(product.price)}
                           </TableCell>
                           <TableCell
-                            className={`text-right text-sm font-medium ${
-                              (product.stock ?? 0) < 50
-                                ? 'text-red-400'
-                                : 'text-white'
-                            }`}
+                            className={`text-right text-sm font-medium ${(product.stock ?? 0) < 50
+                                ? 'text-fh-status-error'
+                                : 'text-fh-text'
+                              }`}
                           >
                             {product.stock ?? 0}
                           </TableCell>
                           <TableCell>
                             {product.isAvailable !== false ? (
-                              <span className="text-xs font-medium text-green-400">Available</span>
+                              <span className="text-xs font-medium text-fh-status-success">Available</span>
                             ) : (
-                              <span className="text-xs font-medium text-[#666]">Out of Stock</span>
+                              <span className="text-xs font-medium text-fh-text-muted">Out of Stock</span>
                             )}
                           </TableCell>
                           <TableCell className="text-right">
@@ -739,7 +736,7 @@ export default function SupplierInventory() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 text-[#666] hover:text-white hover:bg-white/5"
+                                className="h-8 w-8 text-fh-text-muted hover:text-fh-text hover:bg-fh-hover"
                                 onClick={() => openEditDialog(product)}
                               >
                                 <Pencil className="h-4 w-4" />
@@ -747,7 +744,7 @@ export default function SupplierInventory() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 text-[#666] hover:text-red-400 hover:bg-white/5"
+                                className="h-8 w-8 text-fh-text-muted hover:text-fh-status-error hover:bg-fh-hover"
                                 disabled={deleting === product.slug}
                                 onClick={() =>
                                   handleDelete(product.slug, product.name)
@@ -772,10 +769,10 @@ export default function SupplierInventory() {
               <div className="space-y-3 md:hidden">
                 {products.map((product) => (
                   <motion.div key={product.id} variants={fadeIn}>
-                    <Card className="bg-[#141414] border border-[#222] hover:border-[#333] transition-colors">
+                    <Card className="bg-fh-surface border border-fh-border hover:border-fh-input-border transition-colors">
                       <CardContent className="p-4">
                         <div className="flex gap-4">
-                          <div className="h-20 w-20 shrink-0 overflow-hidden bg-[#1a1a1a]">
+                          <div className="h-20 w-20 shrink-0 overflow-hidden bg-fh-elevated">
                             {product.images?.[0] ? (
                               <img
                                 src={product.images[0]}
@@ -784,45 +781,45 @@ export default function SupplierInventory() {
                               />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center">
-                                <ImageOff className="h-6 w-6 text-[#666]" />
+                                <ImageOff className="h-6 w-6 text-fh-text-muted" />
                               </div>
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <h3 className="font-semibold text-white line-clamp-1">
+                                <h3 className="font-semibold text-fh-text line-clamp-1">
                                   {product.name}
                                 </h3>
-                                <p className="text-xs text-[#666] mt-0.5">
+                                <p className="text-xs text-fh-text-muted mt-0.5">
                                   {product.categoryName || 'Uncategorized'}
                                 </p>
                               </div>
                               {product.isAvailable !== false ? (
-                                <span className="shrink-0 text-[10px] font-medium text-green-400">Available</span>
+                                <span className="shrink-0 text-[10px] font-medium text-fh-status-success">Available</span>
                               ) : (
-                                <span className="shrink-0 text-[10px] font-medium text-[#666]">Out of Stock</span>
+                                <span className="shrink-0 text-[10px] font-medium text-fh-text-muted">Out of Stock</span>
                               )}
                             </div>
                             <div className="mt-2 flex items-center gap-3">
-                              <span className="text-sm font-bold text-white">
+                              <span className="text-sm font-bold text-fh-text">
                                 {formatCurrency(product.price)}
                               </span>
-                              <span className="text-xs text-[#666]">
+                              <span className="text-xs text-fh-text-muted">
                                 Stock: {product.stock ?? 0}
                               </span>
-                              <span className="text-xs text-[#666]">
+                              <span className="text-xs text-fh-text-muted">
                                 MOQ: {product.moq ?? 1}
                               </span>
                             </div>
                           </div>
                         </div>
-                        <Separator className="my-3 bg-[#222]" />
+                        <Separator className="my-3 bg-fh-separator" />
                         <div className="flex justify-end gap-2">
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-8 text-xs border-[#333] text-[#888] hover:text-white hover:bg-white/5"
+                            className="h-8 text-xs border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                             onClick={() => openEditDialog(product)}
                           >
                             <Pencil className="mr-1.5 h-3.5 w-3.5" />
@@ -831,7 +828,7 @@ export default function SupplierInventory() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-8 text-xs border-red-500/30 text-red-400 hover:bg-red-500/30"
+                            className="h-8 text-xs border-fh-status-error/30 text-fh-status-error hover:bg-fh-status-error/30"
                             disabled={deleting === product.slug}
                             onClick={() =>
                               handleDelete(product.slug, product.name)

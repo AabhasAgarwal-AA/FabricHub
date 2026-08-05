@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -217,20 +216,20 @@ export default function SupplierProfile() {
       <div className="min-h-screen bg-background">
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <Skeleton className="h-10 w-10 bg-[#1a1a1a]" />
+            <Skeleton className="h-10 w-10 bg-fh-elevated" />
             <div className="space-y-2">
-              <Skeleton className="h-8 w-48 bg-[#1a1a1a]" />
-              <Skeleton className="h-4 w-64 bg-[#1a1a1a]" />
+              <Skeleton className="h-8 w-48 bg-fh-elevated" />
+              <Skeleton className="h-4 w-64 bg-fh-elevated" />
             </div>
           </div>
           <div className="mt-8 space-y-6">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Card key={i} className="bg-[#141414] border border-[#222]">
+              <Card key={i} className="bg-fh-surface border border-fh-border">
                 <CardContent className="space-y-4 p-6">
                   {Array.from({ length: 3 }).map((_, j) => (
                     <div key={j} className="space-y-2">
-                      <Skeleton className="h-4 w-24 bg-[#1a1a1a]" />
-                      <Skeleton className="h-10 w-full bg-[#1a1a1a]" />
+                      <Skeleton className="h-4 w-24 bg-fh-elevated" />
+                      <Skeleton className="h-10 w-full bg-fh-elevated" />
                     </div>
                   ))}
                 </CardContent>
@@ -252,22 +251,22 @@ export default function SupplierProfile() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-[#888] hover:text-white hover:bg-white/5"
+                className="text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                 onClick={() => navigate('supplier-dashboard')}
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
               <div>
-                <h1 className="text-2xl font-bold text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-fh-text sm:text-3xl">
                   Supplier Profile
                 </h1>
-                <p className="mt-1 text-[#888]">
+                <p className="mt-1 text-fh-text-secondary">
                   Manage your business information
                 </p>
               </div>
             </div>
             <Button
-              className="bg-white text-black hover:bg-[#e0e0e0]"
+              className="bg-primary text-primary-foreground hover:opacity-90"
               onClick={handleSave}
               disabled={saving}
             >
@@ -284,35 +283,35 @@ export default function SupplierProfile() {
         <div className="mt-8 space-y-6">
           {/* Business Information */}
           <motion.div {...fadeIn} transition={{ delay: 0.1 }}>
-            <Card className="bg-[#141414] border border-[#222]">
+            <Card className="bg-fh-surface border border-fh-border">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-white">
-                  <Building2 className="h-5 w-5 text-[#888]" />
+                <CardTitle className="flex items-center gap-2 text-fh-text">
+                  <Building2 className="h-5 w-5 text-fh-text-secondary" />
                   Business Information
                 </CardTitle>
-                <CardDescription className="text-[#666]">
+                <CardDescription>
                   Basic details about your fabric business
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2 sm:col-span-2">
-                    <Label htmlFor="businessName" className="text-[#888]">Business Name</Label>
+                    <Label htmlFor="businessName" className="text-fh-text-secondary">Business Name</Label>
                     <Input
                       id="businessName"
                       placeholder="e.g., Premium Textiles Ltd."
                       value={form.businessName}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('businessName', e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[#888]">Business Type</Label>
+                    <Label className="text-fh-text-secondary">Business Type</Label>
                     <Select
                       value={form.businessType}
                       onValueChange={(val) => updateField('businessType', val)}
                     >
-                      <SelectTrigger className="bg-[#1a1a1a] border-[#333] text-white">
+                      <SelectTrigger className="bg-fh-elevated border-fh-input-border text-fh-text">
                         <SelectValue placeholder="Select type" />
                       </SelectTrigger>
                       <SelectContent>
@@ -325,12 +324,12 @@ export default function SupplierProfile() {
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="operatingHours" className="text-[#888]">Operating Hours</Label>
+                    <Label htmlFor="operatingHours" className="text-fh-text-secondary">Operating Hours</Label>
                     <Input
                       id="operatingHours"
                       placeholder="e.g., Mon-Fri 9AM-6PM"
                       value={form.operatingHours}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('operatingHours', e.target.value)}
                     />
                   </div>
@@ -341,20 +340,20 @@ export default function SupplierProfile() {
 
           {/* Contact Information */}
           <motion.div {...fadeIn} transition={{ delay: 0.15 }}>
-            <Card className="bg-[#141414] border border-[#222]">
+            <Card className="bg-fh-surface border border-fh-border">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-white">
-                  <Phone className="h-5 w-5 text-[#888]" />
+                <CardTitle className="flex items-center gap-2 text-fh-text">
+                  <Phone className="h-5 w-5 text-fh-text-secondary" />
                   Contact Information
                 </CardTitle>
-                <CardDescription className="text-[#666]">
+                <CardDescription>
                   How buyers and the platform can reach you
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="phone" className="text-[#888]">
+                    <Label htmlFor="phone" className="text-fh-text-secondary">
                       <Phone className="mr-1.5 inline-block h-3.5 w-3.5" />
                       Phone
                     </Label>
@@ -362,12 +361,12 @@ export default function SupplierProfile() {
                       id="phone"
                       placeholder="+1 (555) 000-0000"
                       value={form.phone}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('phone', e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email" className="text-[#888]">
+                    <Label htmlFor="email" className="text-fh-text-secondary">
                       <Mail className="mr-1.5 inline-block h-3.5 w-3.5" />
                       Email
                     </Label>
@@ -376,12 +375,12 @@ export default function SupplierProfile() {
                       type="email"
                       placeholder="contact@business.com"
                       value={form.email}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('email', e.target.value)}
                     />
                   </div>
                   <div className="space-y-2 sm:col-span-2">
-                    <Label htmlFor="website" className="text-[#888]">
+                    <Label htmlFor="website" className="text-fh-text-secondary">
                       <Globe className="mr-1.5 inline-block h-3.5 w-3.5" />
                       Website
                     </Label>
@@ -389,7 +388,7 @@ export default function SupplierProfile() {
                       id="website"
                       placeholder="https://www.yourbusiness.com"
                       value={form.website}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('website', e.target.value)}
                     />
                   </div>
@@ -400,65 +399,65 @@ export default function SupplierProfile() {
 
           {/* Business Address */}
           <motion.div {...fadeIn} transition={{ delay: 0.2 }}>
-            <Card className="bg-[#141414] border border-[#222]">
+            <Card className="bg-fh-surface border border-fh-border">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-white">
-                  <MapPin className="h-5 w-5 text-[#888]" />
+                <CardTitle className="flex items-center gap-2 text-fh-text">
+                  <MapPin className="h-5 w-5 text-fh-text-secondary" />
                   Business Address
                 </CardTitle>
-                <CardDescription className="text-[#666]">
+                <CardDescription>
                   Your physical or mailing address
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="street" className="text-[#888]">Street Address</Label>
+                  <Label htmlFor="street" className="text-fh-text-secondary">Street Address</Label>
                   <Input
                     id="street"
                     placeholder="123 Fabric Avenue"
                     value={form.street}
-                    className="bg-[#1a1a1a] border-[#333] text-white"
+                    className="bg-fh-elevated border-fh-input-border text-fh-text"
                     onChange={(e) => updateField('street', e.target.value)}
                   />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="city" className="text-[#888]">City</Label>
+                    <Label htmlFor="city" className="text-fh-text-secondary">City</Label>
                     <Input
                       id="city"
                       placeholder="New York"
                       value={form.city}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('city', e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="state" className="text-[#888]">State / Province</Label>
+                    <Label htmlFor="state" className="text-fh-text-secondary">State / Province</Label>
                     <Input
                       id="state"
                       placeholder="NY"
                       value={form.state}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('state', e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="zip" className="text-[#888]">ZIP / Postal Code</Label>
+                    <Label htmlFor="zip" className="text-fh-text-secondary">ZIP / Postal Code</Label>
                     <Input
                       id="zip"
                       placeholder="10001"
                       value={form.zip}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('zip', e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="country" className="text-[#888]">Country</Label>
+                    <Label htmlFor="country" className="text-fh-text-secondary">Country</Label>
                     <Input
                       id="country"
                       placeholder="United States"
                       value={form.country}
-                      className="bg-[#1a1a1a] border-[#333] text-white"
+                      className="bg-fh-elevated border-fh-input-border text-fh-text"
                       onChange={(e) => updateField('country', e.target.value)}
                     />
                   </div>
@@ -469,21 +468,21 @@ export default function SupplierProfile() {
 
           {/* Product Details */}
           <motion.div {...fadeIn} transition={{ delay: 0.25 }}>
-            <Card className="bg-[#141414] border border-[#222]">
+            <Card className="bg-fh-surface border border-fh-border">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-white">
-                  <Layers className="h-5 w-5 text-[#888]" />
+                <CardTitle className="flex items-center gap-2 text-fh-text">
+                  <Layers className="h-5 w-5 text-fh-text-secondary" />
                   Product Details
                 </CardTitle>
-                <CardDescription className="text-[#666]">
+                <CardDescription>
                   Categories and fabric types you supply
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="productCategories" className="text-[#888]">
+                  <Label htmlFor="productCategories" className="text-fh-text-secondary">
                     Product Categories{' '}
-                    <span className="font-normal text-[#666]">
+                    <span className="font-normal text-fh-text-muted">
                       (comma-separated)
                     </span>
                   </Label>
@@ -491,16 +490,16 @@ export default function SupplierProfile() {
                     id="productCategories"
                     placeholder="Cotton, Silk, Linen, Wool"
                     value={form.productCategories}
-                    className="bg-[#1a1a1a] border-[#333] text-white"
+                    className="bg-fh-elevated border-fh-input-border text-fh-text"
                     onChange={(e) =>
                       updateField('productCategories', e.target.value)
                     }
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="fabricTypes" className="text-[#888]">
+                  <Label htmlFor="fabricTypes" className="text-fh-text-secondary">
                     Fabric Types{' '}
-                    <span className="font-normal text-[#666]">
+                    <span className="font-normal text-fh-text-muted">
                       (comma-separated)
                     </span>
                   </Label>
@@ -508,23 +507,23 @@ export default function SupplierProfile() {
                     id="fabricTypes"
                     placeholder="Poplin, Twill, Satin, Jersey"
                     value={form.fabricTypes}
-                    className="bg-[#1a1a1a] border-[#333] text-white"
+                    className="bg-fh-elevated border-fh-input-border text-fh-text"
                     onChange={(e) => updateField('fabricTypes', e.target.value)}
                   />
-                  <p className="text-xs text-[#666]">
+                  <p className="text-xs text-fh-text-muted">
                     Common types:{' '}
                     {commonFabricTypes.map((ft) => ft).join(', ')}
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="minOrderQty" className="text-[#888]">
+                  <Label htmlFor="minOrderQty" className="text-fh-text-secondary">
                     Minimum Order Quantity
                   </Label>
                   <Input
                     id="minOrderQty"
                     placeholder="e.g., 50 yards"
                     value={form.minOrderQty}
-                    className="bg-[#1a1a1a] border-[#333] text-white"
+                    className="bg-fh-elevated border-fh-input-border text-fh-text"
                     onChange={(e) => updateField('minOrderQty', e.target.value)}
                   />
                 </div>
@@ -534,13 +533,13 @@ export default function SupplierProfile() {
 
           {/* Additional Information */}
           <motion.div {...fadeIn} transition={{ delay: 0.3 }}>
-            <Card className="bg-[#141414] border border-[#222]">
+            <Card className="bg-fh-surface border border-fh-border">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-white">
-                  <Shirt className="h-5 w-5 text-[#888]" />
+                <CardTitle className="flex items-center gap-2 text-fh-text">
+                  <Shirt className="h-5 w-5 text-fh-text-secondary" />
                   Additional Information
                 </CardTitle>
-                <CardDescription className="text-[#666]">
+                <CardDescription>
                   Any extra details about your business or products
                 </CardDescription>
               </CardHeader>
@@ -550,7 +549,7 @@ export default function SupplierProfile() {
                     placeholder="Tell buyers about your business, specializations, certifications, lead times..."
                     rows={4}
                     value={form.additionalInfo}
-                    className="bg-[#1a1a1a] border-[#333] text-white"
+                    className="bg-fh-elevated border-fh-input-border text-fh-text"
                     onChange={(e) =>
                       updateField('additionalInfo', e.target.value)
                     }
@@ -564,7 +563,7 @@ export default function SupplierProfile() {
           <motion.div {...fadeIn} transition={{ delay: 0.35 }}>
             <div className="flex justify-end pb-8">
               <Button
-                className="bg-white text-black hover:bg-[#e0e0e0]"
+                className="bg-primary text-primary-foreground hover:opacity-90"
                 size="lg"
                 onClick={handleSave}
                 disabled={saving}

@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Card, CardContent } from '@/components/ui/card'
@@ -41,7 +40,7 @@ const statusColors: Record<string, string> = {
   preparing: 'text-orange-400',
   ready: 'text-purple-400',
   dispatched: 'text-cyan-400',
-  completed: 'text-green-400',
+  completed: 'text-fh-status-success',
 }
 
 const statusDotColors: Record<string, string> = {
@@ -170,16 +169,16 @@ export default function SupplierOrders() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-[#888] hover:text-white hover:bg-white/5"
+                className="text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                 onClick={() => navigate('supplier-dashboard')}
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
               <div>
-                <h1 className="text-2xl font-bold text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-fh-text sm:text-3xl">
                   Orders
                 </h1>
-                <p className="mt-1 text-[#888]">
+                <p className="mt-1 text-fh-text-secondary">
                   Manage and track incoming orders
                 </p>
               </div>
@@ -193,15 +192,14 @@ export default function SupplierOrders() {
             <Button
               variant={filterStatus === 'all' ? 'default' : 'outline'}
               size="sm"
-              className={`shrink-0 ${
-                filterStatus === 'all'
-                  ? 'bg-white text-black hover:bg-[#e0e0e0]'
-                  : 'border-[#333] text-[#888] hover:text-white hover:bg-white/5'
-              }`}
+              className={`shrink-0 ${filterStatus === 'all'
+                  ? 'bg-primary text-primary-foreground hover:opacity-90'
+                  : 'border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover'
+                }`}
               onClick={() => setFilterStatus('all')}
             >
               All
-              <span className="ml-1.5 h-5 min-w-5 inline-flex items-center justify-center bg-[#1a1a1a] px-1.5 text-[10px] text-[#888]">
+              <span className="ml-1.5 h-5 min-w-5 inline-flex items-center justify-center bg-fh-elevated px-1.5 text-[10px] text-fh-text-secondary">
                 {orders.length}
               </span>
             </Button>
@@ -210,16 +208,15 @@ export default function SupplierOrders() {
                 key={status}
                 variant={filterStatus === status ? 'default' : 'outline'}
                 size="sm"
-                className={`shrink-0 ${
-                  filterStatus === status
-                    ? 'bg-white text-black hover:bg-[#e0e0e0]'
-                    : 'border-[#333] text-[#888] hover:text-white hover:bg-white/5'
-                }`}
+                className={`shrink-0 ${filterStatus === status
+                    ? 'bg-primary text-primary-foreground hover:opacity-90'
+                    : 'border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover'
+                  }`}
                 onClick={() => setFilterStatus(status)}
               >
                 {statusLabels[status]}
                 {statusCounts[status] > 0 && (
-                  <span className="ml-1.5 h-5 min-w-5 inline-flex items-center justify-center bg-[#1a1a1a] px-1.5 text-[10px] text-[#888]">
+                  <span className="ml-1.5 h-5 min-w-5 inline-flex items-center justify-center bg-fh-elevated px-1.5 text-[10px] text-fh-text-secondary">
                     {statusCounts[status]}
                   </span>
                 )}
@@ -237,35 +234,35 @@ export default function SupplierOrders() {
         >
           {loading ? (
             Array.from({ length: 3 }).map((_, i) => (
-              <Card key={i} className="bg-[#141414] border border-[#222]">
+              <Card key={i} className="bg-fh-surface border border-fh-border">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-4">
-                    <Skeleton className="h-10 w-10 bg-[#1a1a1a]" />
+                    <Skeleton className="h-10 w-10 bg-fh-elevated" />
                     <div className="flex-1 space-y-2">
-                      <Skeleton className="h-5 w-48 bg-[#1a1a1a]" />
-                      <Skeleton className="h-3 w-32 bg-[#1a1a1a]" />
+                      <Skeleton className="h-5 w-48 bg-fh-elevated" />
+                      <Skeleton className="h-3 w-32 bg-fh-elevated" />
                     </div>
-                    <Skeleton className="h-8 w-28 bg-[#1a1a1a]" />
+                    <Skeleton className="h-8 w-28 bg-fh-elevated" />
                   </div>
                   <div className="mt-4 space-y-2">
-                    <Skeleton className="h-12 w-full bg-[#1a1a1a]" />
+                    <Skeleton className="h-12 w-full bg-fh-elevated" />
                   </div>
                 </CardContent>
               </Card>
             ))
           ) : filteredOrders.length === 0 ? (
             <motion.div variants={fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardContent className="flex flex-col items-center py-16">
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center bg-[#1a1a1a]">
-                    <Clock className="h-8 w-8 text-[#666]" />
+                  <div className="mb-4 flex h-16 w-16 items-center justify-center bg-fh-elevated">
+                    <Clock className="h-8 w-8 text-fh-text-muted" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white">
+                  <h3 className="text-lg font-semibold text-fh-text">
                     {filterStatus === 'all'
                       ? 'No orders yet'
                       : `No ${filterStatus} orders`}
                   </h3>
-                  <p className="mt-1 text-sm text-[#888]">
+                  <p className="mt-1 text-sm text-fh-text-secondary">
                     {filterStatus === 'all'
                       ? 'Orders will appear here when buyers purchase your products.'
                       : `There are no orders with status "${statusLabels[filterStatus]}".`}
@@ -278,21 +275,21 @@ export default function SupplierOrders() {
               const isUpdating = updatingId === order.id
               return (
                 <motion.div key={order.id} variants={fadeIn}>
-                  <Card className="bg-[#141414] border border-[#222] hover:border-[#333] transition-colors overflow-hidden">
+                  <Card className="bg-fh-surface border border-fh-border hover:border-fh-input-border transition-colors overflow-hidden">
                     <CardContent className="p-0">
                       {/* Order Header */}
                       <div className="p-4 sm:p-6">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                           <div className="flex items-start gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#1a1a1a]">
-                              <Scissors className="h-5 w-5 text-[#666]" />
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-fh-elevated">
+                              <Scissors className="h-5 w-5 text-fh-text-muted" />
                             </div>
                             <div>
-                              <h3 className="font-semibold text-white">
+                              <h3 className="font-semibold text-fh-text">
                                 {order.orderNumber ||
                                   `ORD-${order.id.slice(0, 8)}`}
                               </h3>
-                              <p className="mt-0.5 text-sm text-[#888]">
+                              <p className="mt-0.5 text-sm text-fh-text-secondary">
                                 <span className="mr-3">
                                   {order.user?.name || 'Unknown Buyer'}
                                 </span>
@@ -302,16 +299,15 @@ export default function SupplierOrders() {
                           </div>
 
                           <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-2">
-                            <span className={`text-xs font-medium ${statusColors[order.status] || 'text-[#888]'}`}>
+                            <span className={`text-xs font-medium ${statusColors[order.status] || 'text-fh-text-secondary'}`}>
                               <span
-                                className={`mr-1.5 inline-block h-2 w-2 ${
-                                  statusDotColors[order.status] || 'bg-[#666]'
-                                }`}
+                                className={`mr-1.5 inline-block h-2 w-2 ${statusDotColors[order.status] || 'bg-[#666]'
+                                  }`}
                               />
                               {order.status?.charAt(0).toUpperCase() +
                                 order.status?.slice(1)}
                             </span>
-                            <p className="text-lg font-bold text-white">
+                            <p className="text-lg font-bold text-fh-text">
                               {formatCurrency(order.totalAmount)}
                             </p>
                           </div>
@@ -324,34 +320,32 @@ export default function SupplierOrders() {
                               const isActive =
                                 statusFlow.indexOf(order.status) >= idx
                               return (
-                              <div key={s} className="flex items-center gap-1">
-                                <div
-                                  className={`flex h-6 w-6 items-center justify-center text-xs transition-colors ${
-                                    isActive
-                                      ? 'bg-white text-black'
-                                      : 'bg-[#1a1a1a] text-[#666]'
-                                  }`}
-                                >
-                                  {isActive ? (
-                                    <Check className="h-3.5 w-3.5" />
-                                  ) : (
-                                    idx + 1
+                                <div key={s} className="flex items-center gap-1">
+                                  <div
+                                    className={`flex h-6 w-6 items-center justify-center text-xs transition-colors ${isActive
+                                        ? 'bg-primary text-primary-foreground'
+                                        : 'bg-fh-elevated text-fh-text-muted'
+                                      }`}
+                                  >
+                                    {isActive ? (
+                                      <Check className="h-3.5 w-3.5" />
+                                    ) : (
+                                      idx + 1
+                                    )}
+                                  </div>
+                                  {idx < statusFlow.length - 1 && (
+                                    <div
+                                      className={`h-0.5 w-6 sm:w-8 transition-colors ${statusFlow.indexOf(order.status) > idx
+                                          ? 'bg-primary'
+                                          : 'bg-fh-elevated'
+                                        }`}
+                                    />
                                   )}
                                 </div>
-                                {idx < statusFlow.length - 1 && (
-                                  <div
-                                    className={`h-0.5 w-6 sm:w-8 transition-colors ${
-                                      statusFlow.indexOf(order.status) > idx
-                                        ? 'bg-white'
-                                        : 'bg-[#1a1a1a]'
-                                    }`}
-                                  />
-                                )}
-                              </div>
                               )
                             })}
                           </div>
-                          <div className="mt-1.5 flex justify-between text-[10px] text-[#666]">
+                          <div className="mt-1.5 flex justify-between text-[10px] text-fh-text-muted">
                             {statusFlow.map((s) => (
                               <span key={s}>{statusLabels[s]}</span>
                             ))}
@@ -359,11 +353,11 @@ export default function SupplierOrders() {
                         </div>
                       </div>
 
-                      <Separator className="bg-[#222]" />
+                      <Separator className="bg-fh-separator" />
 
                       {/* Items */}
-                      <div className="bg-[#111] px-4 py-3 sm:px-6 sm:py-4">
-                        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[#888]">
+                      <div className="bg-fh-surface px-4 py-3 sm:px-6 sm:py-4">
+                        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-fh-text-secondary">
                           Items ({order.items?.length ?? 0})
                         </p>
                         <div className="space-y-2">
@@ -371,9 +365,9 @@ export default function SupplierOrders() {
                             (item: any, idx: number) => (
                               <div
                                 key={idx}
-                                className="flex items-center gap-3 border border-[#222] p-2.5 bg-[#141414]"
+                                className="flex items-center gap-3 border border-fh-border p-2.5 bg-fh-surface"
                               >
-                                <div className="h-10 w-10 shrink-0 overflow-hidden bg-[#1a1a1a]">
+                                <div className="h-10 w-10 shrink-0 overflow-hidden bg-fh-elevated">
                                   {item.product?.images?.[0] ? (
                                     <img
                                       src={item.product.images[0]}
@@ -382,19 +376,19 @@ export default function SupplierOrders() {
                                     />
                                   ) : (
                                     <div className="flex h-full w-full items-center justify-center">
-                                      <Package className="h-4 w-4 text-[#666]" />
+                                      <Package className="h-4 w-4 text-fh-text-muted" />
                                     </div>
                                   )}
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-sm font-medium text-white line-clamp-1">
+                                  <p className="text-sm font-medium text-fh-text line-clamp-1">
                                     {item.productName || item.name || 'Product'}
                                   </p>
-                                  <p className="text-xs text-[#888]">
+                                  <p className="text-xs text-fh-text-secondary">
                                     {formatCurrency(item.price)} × {item.quantity}
                                   </p>
                                 </div>
-                                <span className="shrink-0 text-sm font-semibold text-white">
+                                <span className="shrink-0 text-sm font-semibold text-fh-text">
                                   {formatCurrency(item.price * item.quantity)}
                                 </span>
                               </div>
@@ -406,7 +400,7 @@ export default function SupplierOrders() {
                       {/* Status Update */}
                       <div className="px-4 py-3 sm:px-6 sm:py-4">
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                          <Label className="text-sm font-medium text-[#888]">
+                          <Label className="text-sm font-medium text-fh-text-secondary">
                             Update Status
                           </Label>
                           <Select
@@ -416,7 +410,7 @@ export default function SupplierOrders() {
                             }
                             disabled={isUpdating}
                           >
-                            <SelectTrigger className="w-full sm:w-48 bg-[#1a1a1a] border-[#333] text-white">
+                            <SelectTrigger className="w-full sm:w-48 bg-fh-elevated border-fh-input-border text-fh-text">
                               {isUpdating ? (
                                 <span className="flex items-center gap-2">
                                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -431,9 +425,8 @@ export default function SupplierOrders() {
                                 <SelectItem key={s} value={s}>
                                   <span className="flex items-center gap-2">
                                     <span
-                                      className={`inline-block h-2 w-2 ${
-                                        statusDotColors[s] || 'bg-[#666]'
-                                      }`}
+                                      className={`inline-block h-2 w-2 ${statusDotColors[s] || 'bg-[#666]'
+                                        }`}
                                     />
                                     {statusLabels[s]}
                                   </span>

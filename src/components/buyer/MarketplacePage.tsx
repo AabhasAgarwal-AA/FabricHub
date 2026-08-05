@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
@@ -101,21 +100,21 @@ export default function MarketplacePage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header Bar */}
-      <div className="sticky top-0 z-10 border-b border-[#1a1a1a] bg-[#0f0f0f]">
+      <div className="sticky top-0 z-10 border-b border-border bg-fh-surface">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666]" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fh-text-muted" />
               <Input
                 placeholder="Search fabrics..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-10 border-border bg-input text-white placeholder:text-[#666]"
+                className="pl-10 border-border bg-input text-fh-text placeholder:text-fh-text-muted"
               />
               {search && (
                 <button
                   onClick={() => setSearch('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666] hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-fh-text-muted hover:text-fh-text"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -123,11 +122,11 @@ export default function MarketplacePage() {
             </div>
             <div className="flex items-center gap-3">
               <Select value={sortBy} onValueChange={setSort}>
-                <SelectTrigger className="w-[180px] border-[#333] bg-card text-white">
+                <SelectTrigger className="w-[180px] border-fh-input-border bg-card text-fh-text">
                   <SlidersHorizontal className="mr-2 h-4 w-4" />
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
-                <SelectContent className="border-[#333] bg-card text-white">
+                <SelectContent className="border-fh-input-border bg-card text-fh-text">
                   <SelectItem value="price-asc">Price: Low to High</SelectItem>
                   <SelectItem value="price-desc">Price: High to Low</SelectItem>
                   <SelectItem value="newest">Newest First</SelectItem>
@@ -138,7 +137,7 @@ export default function MarketplacePage() {
                   variant="ghost"
                   size="sm"
                   onClick={resetFilters}
-                  className="text-[#888] hover:text-white hover:bg-transparent"
+                  className="text-fh-text-secondary hover:text-fh-text hover:bg-transparent"
                 >
                   Clear All
                 </Button>
@@ -149,7 +148,7 @@ export default function MarketplacePage() {
       </div>
 
       {/* Category Pills */}
-      <div className="border-b border-[#1a1a1a] bg-[#0f0f0f]">
+      <div className="border-b border-border bg-fh-surface">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="no-scrollbar flex gap-2 overflow-x-auto py-3">
             <Button
@@ -157,8 +156,8 @@ export default function MarketplacePage() {
               variant={!selectedCategory ? 'default' : 'outline'}
               className={
                 !selectedCategory
-                  ? 'shrink-0 bg-white text-black hover:bg-[#e0e0e0]'
-                  : 'shrink-0 border border-[#333] bg-transparent text-[#888] hover:bg-white/10'
+                  ? 'shrink-0 bg-primary text-primary-foreground hover:opacity-90'
+                  : 'shrink-0 border border-fh-input-border bg-transparent text-fh-text-secondary hover:bg-fh-hover-strong'
               }
               onClick={() => setCategory('')}
             >
@@ -171,8 +170,8 @@ export default function MarketplacePage() {
                 variant={selectedCategory === cat.slug ? 'default' : 'outline'}
                 className={
                   selectedCategory === cat.slug
-                    ? 'shrink-0 bg-white text-black hover:bg-[#e0e0e0]'
-                    : 'shrink-0 border border-[#333] bg-transparent text-[#888] hover:bg-white/10'
+                    ? 'shrink-0 bg-primary text-primary-foreground hover:opacity-90'
+                    : 'shrink-0 border border-fh-input-border bg-transparent text-fh-text-secondary hover:bg-fh-hover-strong'
                 }
                 onClick={() => setCategory(selectedCategory === cat.slug ? '' : cat.slug)}
               >
@@ -189,12 +188,12 @@ export default function MarketplacePage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <Card key={i} className="overflow-hidden border border-border bg-card">
-                <Skeleton className="h-56 w-full bg-[#1a1a1a]" />
+                <Skeleton className="h-56 w-full bg-fh-elevated" />
                 <CardContent className="p-4">
-                  <Skeleton className="mb-2 h-4 w-1/3 bg-[#1a1a1a]" />
-                  <Skeleton className="mb-2 h-6 w-3/4 bg-[#1a1a1a]" />
-                  <Skeleton className="mb-1 h-4 w-1/2 bg-[#1a1a1a]" />
-                  <Skeleton className="h-10 w-full bg-[#1a1a1a]" />
+                  <Skeleton className="mb-2 h-4 w-1/3 bg-fh-elevated" />
+                  <Skeleton className="mb-2 h-6 w-3/4 bg-fh-elevated" />
+                  <Skeleton className="mb-1 h-4 w-1/2 bg-fh-elevated" />
+                  <Skeleton className="h-10 w-full bg-fh-elevated" />
                 </CardContent>
               </Card>
             ))}
@@ -205,14 +204,14 @@ export default function MarketplacePage() {
             animate={{ opacity: 1 }}
             className="flex flex-col items-center justify-center py-20"
           >
-            <div className="mb-4 flex h-20 w-20 items-center justify-center bg-[#1a1a1a]">
-              <PackageSearch className="h-10 w-10 text-[#444]" />
+            <div className="mb-4 flex h-20 w-20 items-center justify-center bg-fh-elevated">
+              <PackageSearch className="h-10 w-10 text-fh-text-tertiary" />
             </div>
-            <h3 className="text-lg font-semibold text-white">No fabrics found</h3>
-            <p className="mt-1 text-[#666]">Try adjusting your search or filters</p>
+            <h3 className="text-lg font-semibold text-fh-text">No fabrics found</h3>
+            <p className="mt-1 text-fh-text-muted">Try adjusting your search or filters</p>
             <Button
               variant="outline"
-              className="mt-4 border-[#333] bg-white text-black hover:bg-[#e0e0e0]"
+              className="mt-4 border-fh-input-border bg-primary text-primary-foreground hover:opacity-90"
               onClick={resetFilters}
             >
               Clear Filters
@@ -220,7 +219,7 @@ export default function MarketplacePage() {
           </motion.div>
         ) : (
           <>
-            <p className="mb-4 text-sm text-[#888]">
+            <p className="mb-4 text-sm text-fh-text-secondary">
               Showing {filteredAndSorted.length} fabric{filteredAndSorted.length !== 1 ? 's' : ''}
             </p>
             <motion.div
@@ -233,7 +232,7 @@ export default function MarketplacePage() {
                 <motion.div key={product.id} variants={fadeIn}>
                   <Card className="group flex h-full flex-col overflow-hidden border border-border bg-card transition-colors">
                     <div
-                      className="relative h-56 cursor-pointer overflow-hidden bg-[#1a1a1a]"
+                      className="relative h-56 cursor-pointer overflow-hidden bg-fh-elevated"
                       onClick={() => navigate('product-detail', { slug: product.slug })}
                     >
                       {!imgErrors.has(product.slug) && product.images?.[0] ? (
@@ -244,20 +243,20 @@ export default function MarketplacePage() {
                           onError={() => handleImgError(product.slug)}
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-[#1a1a1a]">
-                          <Scissors className="h-12 w-12 text-[#444]" />
+                        <div className="flex h-full w-full items-center justify-center bg-fh-elevated">
+                          <Scissors className="h-12 w-12 text-fh-text-tertiary" />
                         </div>
                       )}
                       {product.stock > 0 && product.stock <= 20 && (
                         <Badge
-                          className="absolute left-2 top-2 border-none bg-red-500/20 text-red-400"
+                          className="absolute left-2 top-2 border-none bg-fh-status-error/20 text-fh-status-error"
                         >
                           Low Stock
                         </Badge>
                       )}
                       {product.stock === 0 && (
                         <Badge
-                          className="absolute left-2 top-2 border-none bg-[#1a1a1a] text-[#666]"
+                          className="absolute left-2 top-2 border-none bg-fh-elevated text-fh-text-muted"
                         >
                           Out of Stock
                         </Badge>
@@ -266,31 +265,31 @@ export default function MarketplacePage() {
                     <CardContent className="flex flex-1 flex-col p-4">
                       <Badge
                         variant="secondary"
-                        className="mb-2 w-fit border border-[#222] bg-[#1a1a1a] text-[#888] text-xs"
+                        className="mb-2 w-fit border border-fh-border bg-fh-elevated text-fh-text-secondary text-xs"
                       >
                         {getCatName(product.category)}
                       </Badge>
                       <h3
-                        className="line-clamp-1 cursor-pointer font-semibold text-white hover:text-[#ccc]"
+                        className="line-clamp-1 cursor-pointer font-semibold text-fh-text hover:text-fh-text-secondary"
                         onClick={() => navigate('product-detail', { slug: product.slug })}
                       >
                         {product.name}
                       </h3>
                       <div className="mt-auto pt-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-xl font-bold text-white">
+                          <span className="text-xl font-bold text-fh-text">
                             ${product.price.toFixed(2)}
-                            <span className="ml-1 text-xs font-normal text-[#666]">
+                            <span className="ml-1 text-xs font-normal text-fh-text-muted">
                               /yd
                             </span>
                           </span>
-                          <span className="text-xs text-[#666]">
+                          <span className="text-xs text-fh-text-muted">
                             MOQ: {product.moq} yds
                           </span>
                         </div>
                         <Button
                           size="sm"
-                          className="mt-3 w-full bg-white text-black hover:bg-[#e0e0e0]"
+                          className="mt-3 w-full bg-primary text-primary-foreground hover:opacity-90"
                           disabled={product.stock === 0 || addingId === product.id}
                           onClick={() => handleAddToCart(product)}
                         >

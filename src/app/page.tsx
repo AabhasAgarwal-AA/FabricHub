@@ -1,11 +1,9 @@
 'use client'
-
 import { useEffect } from 'react'
 import { useRouteStore } from '@/stores/routeStore'
 import { useAuthStore } from '@/stores/authStore'
 import { useCartStore } from '@/stores/cartStore'
 import { AnimatePresence, motion } from 'framer-motion'
-
 import {
   Button,
 } from '@/components/ui/button'
@@ -23,7 +21,6 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import { Badge } from '@/components/ui/badge'
-
 import LandingPage from '@/components/buyer/LandingPage'
 import MarketplacePage from '@/components/buyer/MarketplacePage'
 import ProductDetailPage from '@/components/buyer/ProductDetailPage'
@@ -32,13 +29,13 @@ import CheckoutPage from '@/components/buyer/CheckoutPage'
 import BuyerDashboard from '@/components/buyer/BuyerDashboard'
 import BuyerOnboarding from '@/components/buyer/BuyerOnboarding'
 import AuthForms from '@/components/buyer/AuthForms'
-
 import SupplierDashboard from '@/components/supplier/SupplierDashboard'
 import SupplierInventory from '@/components/supplier/SupplierInventory'
 import SupplierOrders from '@/components/supplier/SupplierOrders'
 import SupplierProfile from '@/components/supplier/SupplierProfile'
 import SupplierOnboarding from '@/components/supplier/SupplierOnboarding'
 import AIChatAssistant from '@/components/shared/AIChatAssistant'
+import ThemeToggle from '@/components/shared/ThemeToggle'
 
 function Header() {
   const navigate = useRouteStore((s) => s.navigate)
@@ -46,7 +43,6 @@ function Header() {
   const { isAuthenticated, isBuyer, isSupplier, user, logout, fetchMe } = useAuthStore()
   const { totalItems, fetchCart } = useCartStore()
   const token = useAuthStore((s) => s.token)
-  const isLanding = currentPage === 'landing'
 
   useEffect(() => {
     if (token) {
@@ -82,18 +78,19 @@ function Header() {
           key={item.page}
           variant="ghost"
           size="sm"
-          className="text-[#888] hover:text-white hover:bg-white/5"
+          className="text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
           onClick={() => navigate(item.page)}
         >
           {item.label}
         </Button>
       ))}
+      <ThemeToggle />
       {isAuthenticated ? (
         <>
           <Button
             variant="ghost"
             size="sm"
-            className="text-[#888] hover:text-white hover:bg-white/5"
+            className="text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
             onClick={() =>
               navigate(
                 isBuyer ? 'buyer-dashboard' : 'supplier-dashboard',
@@ -106,7 +103,7 @@ function Header() {
           <Button
             variant="ghost"
             size="sm"
-            className="text-[#888] hover:text-white hover:bg-white/5"
+            className="text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
             onClick={handleLogout}
           >
             <LogOut className="mr-1.5 h-4 w-4" />
@@ -116,7 +113,7 @@ function Header() {
       ) : (
         <Button
           size="sm"
-          className="bg-white text-black hover:bg-[#e0e0e0]"
+          className="bg-primary text-primary-foreground hover:bg-fh-hover-strong"
           onClick={() => navigate('auth')}
         >
           Sign In
@@ -127,7 +124,7 @@ function Header() {
 
   return (
     <header
-      className="sticky top-0 z-30 bg-[#0a0a0a]/90 border-b border-[#1a1a1a]"
+      className="sticky top-0 z-30 border-b border-border bg-fh-header backdrop-blur-md"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
@@ -136,14 +133,14 @@ function Header() {
           className="flex items-center gap-2"
         >
           <div
-            className="flex h-8 w-8 items-center justify-center bg-white"
+            className="flex h-8 w-8 items-center justify-center bg-primary"
           >
             <Scissors
-              className="h-4 w-4 text-black"
+              className="h-4 w-4 text-primary-foreground"
             />
           </div>
           <span
-            className="text-lg font-bold text-white"
+            className="text-lg font-bold text-fh-text"
           >
             FabricHub
           </span>
@@ -158,13 +155,13 @@ function Header() {
           <Button
             variant="ghost"
             size="icon"
-            className="text-[#888] hover:text-white"
+            className="text-fh-text-secondary hover:text-fh-text"
             onClick={() => navigate('cart')}
           >
             <div className="relative">
               <ShoppingCart className="h-5 w-5" />
               {totalItems > 0 && (
-                <Badge className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center bg-white text-black p-0 text-[10px]">
+                <Badge className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center bg-fh-badge-bg text-fh-badge-text p-0 text-[10px]">
                   {totalItems > 99 ? '99+' : totalItems}
                 </Badge>
               )}
@@ -177,23 +174,23 @@ function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-[#888] hover:text-white"
+                className="text-fh-text-secondary hover:text-fh-text"
               >
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72 bg-[#111] border-l border-[#222]">
+            <SheetContent side="right" className="w-72 bg-fh-surface border-l border-fh-border">
               <div className="mt-8 flex flex-col gap-2">
                 {isAuthenticated && user && (
-                  <div className="mb-4 flex items-center gap-3 bg-[#1a1a1a] p-3">
-                    <div className="flex h-10 w-10 items-center justify-center bg-[#222] text-[#888]">
+                  <div className="mb-4 flex items-center gap-3 bg-fh-elevated p-3">
+                    <div className="flex h-10 w-10 items-center justify-center bg-fh-subtle text-fh-text-secondary">
                       <User className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-semibold text-fh-text">
                         {user.name}
                       </p>
-                      <p className="truncate text-xs text-[#666] capitalize">
+                      <p className="truncate text-xs text-fh-text-tertiary capitalize">
                         {user.role}
                       </p>
                     </div>
@@ -201,16 +198,19 @@ function Header() {
                 )}
                 <Button
                   variant="ghost"
-                  className="justify-start"
+                  className="justify-start text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                   onClick={() => navigate('marketplace')}
                 >
                   Marketplace
                 </Button>
+                <div className="flex justify-start px-3 py-2">
+                  <ThemeToggle />
+                </div>
                 {isAuthenticated && (
                   <>
                     <Button
                       variant="ghost"
-                      className="justify-start"
+                      className="justify-start text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                       onClick={() =>
                         navigate(
                           isBuyer
@@ -224,7 +224,7 @@ function Header() {
                     </Button>
                     <Button
                       variant="ghost"
-                      className="justify-start"
+                      className="justify-start text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                       onClick={handleLogout}
                     >
                       <LogOut className="mr-2 h-4 w-4" />
@@ -234,7 +234,7 @@ function Header() {
                 )}
                 {!isAuthenticated && (
                   <Button
-                    className="bg-white text-black hover:bg-[#e0e0e0]"
+                    className="bg-primary text-primary-foreground hover:bg-fh-hover-strong"
                     onClick={() => navigate('auth')}
                   >
                     Sign In
@@ -246,16 +246,16 @@ function Header() {
         </div>
 
         {/* Desktop Cart */}
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-1">
           <Button
             variant="ghost"
             size="icon"
-            className="relative text-[#888] hover:text-white"
+            className="relative text-fh-text-secondary hover:text-fh-text"
             onClick={() => navigate('cart')}
           >
             <ShoppingCart className="h-5 w-5" />
             {totalItems > 0 && (
-              <Badge className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center bg-white text-black p-0 text-[10px]">
+              <Badge className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center bg-fh-badge-bg text-fh-badge-text p-0 text-[10px]">
                 {totalItems > 99 ? '99+' : totalItems}
               </Badge>
             )}
@@ -290,13 +290,13 @@ function PageRouter() {
   if (!Component) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center">
-        <div className="mb-4 flex h-16 w-16 items-center justify-center bg-[#1a1a1a]">
-          <Scissors className="h-8 w-8 text-[#888]" />
+        <div className="mb-4 flex h-16 w-16 items-center justify-center bg-fh-elevated">
+          <Scissors className="h-8 w-8 text-fh-text-secondary" />
         </div>
-        <h2 className="text-xl font-semibold text-white">Page Not Found</h2>
-        <p className="mt-1 text-[#666]">The page you&apos;re looking for doesn&apos;t exist.</p>
+        <h2 className="text-xl font-semibold text-fh-text">Page Not Found</h2>
+        <p className="mt-1 text-fh-text-tertiary">The page you&apos;re looking for doesn&apos;t exist.</p>
         <Button
-          className="mt-4 bg-white text-black hover:bg-[#e0e0e0]"
+          className="mt-4 bg-primary text-primary-foreground hover:bg-fh-hover-strong"
           onClick={() => useRouteStore.getState().navigate('landing')}
         >
           Go Home

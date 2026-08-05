@@ -1,5 +1,4 @@
 'use client'
-
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
@@ -129,12 +128,12 @@ export default function CheckoutPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Back Button */}
         <Button
           variant="ghost"
-          className="mb-6 -ml-2 text-[#888] hover:text-white hover:bg-white/5"
+          className="mb-6 -ml-2 text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
           onClick={handleBack}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -147,15 +146,13 @@ export default function CheckoutPage() {
             <div key={s.num} className="flex items-center">
               <div className="flex flex-col items-center">
                 <div
-                  className={`flex h-10 w-10 items-center justify-center transition-colors ${
-                    step > s.num
-                      ? 'text-white'
+                  className={`flex h-10 w-10 items-center justify-center transition-colors ${step > s.num
+                      ? 'text-primary'
                       : step === s.num
-                        ? 'bg-white text-black'
-                        : 'text-[#666]'
-                  } ${
-                    step === s.num ? 'bg-white text-black' : step > s.num ? 'bg-transparent' : 'bg-transparent'
-                  }`}
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-fh-text-muted'
+                    } ${step === s.num ? 'bg-primary text-primary-foreground' : step > s.num ? 'bg-transparent' : 'bg-transparent'
+                    }`}
                 >
                   {step > s.num ? (
                     <Check className="h-5 w-5" />
@@ -164,18 +161,16 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <span
-                  className={`mt-1.5 text-xs font-medium ${
-                    step >= s.num ? 'text-white' : 'text-[#666]'
-                  }`}
+                  className={`mt-1.5 text-xs font-medium ${step >= s.num ? 'text-fh-text' : 'text-fh-text-muted'
+                    }`}
                 >
                   {s.label}
                 </span>
               </div>
               {idx < steps.length - 1 && (
                 <div
-                  className={`mx-3 h-px w-12 sm:w-20 border-t ${
-                    step > s.num ? 'border-white' : 'border-[#333]'
-                  }`}
+                  className={`mx-3 h-px w-12 sm:w-20 border-t ${step > s.num ? 'border-fh-text' : 'border-fh-input-border'
+                    }`}
                 />
               )}
             </div>
@@ -186,16 +181,16 @@ export default function CheckoutPage() {
           {/* Step 1: Shipping */}
           {step === 1 && (
             <motion.div key="shipping" {...fadeIn}>
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
-                    <Truck className="h-5 w-5 text-[#888]" />
+                  <CardTitle className="flex items-center gap-2 text-fh-text">
+                    <Truck className="h-5 w-5 text-fh-text-secondary" />
                     Shipping Information
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <Label htmlFor="name" className="text-[#aaa]">Full Name</Label>
+                    <Label htmlFor="name" className="text-fh-text-muted">Full Name</Label>
                     <Input
                       id="name"
                       placeholder="John Doe"
@@ -203,14 +198,14 @@ export default function CheckoutPage() {
                       onChange={(e) =>
                         setShipping((s) => ({ ...s, name: e.target.value }))
                       }
-                      className={`bg-[#1a1a1a] border-[#333] text-white placeholder:text-[#666] ${errors.name ? 'border-red-400' : ''}`}
+                      className={`bg-fh-elevated border-fh-input-border text-fh-text placeholder:text-fh-text-muted ${errors.name ? 'border-fh-status-error' : ''}`}
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs text-red-400">{errors.name}</p>
+                      <p className="mt-1 text-xs text-fh-status-error">{errors.name}</p>
                     )}
                   </div>
                   <div>
-                    <Label htmlFor="address" className="text-[#aaa]">Street Address</Label>
+                    <Label htmlFor="address" className="text-fh-text-muted">Street Address</Label>
                     <Input
                       id="address"
                       placeholder="123 Fabric Lane"
@@ -218,15 +213,15 @@ export default function CheckoutPage() {
                       onChange={(e) =>
                         setShipping((s) => ({ ...s, address: e.target.value }))
                       }
-                      className={`bg-[#1a1a1a] border-[#333] text-white placeholder:text-[#666] ${errors.address ? 'border-red-400' : ''}`}
+                      className={`bg-fh-elevated border-fh-input-border text-fh-text placeholder:text-fh-text-muted ${errors.address ? 'border-fh-status-error' : ''}`}
                     />
                     {errors.address && (
-                      <p className="mt-1 text-xs text-red-400">{errors.address}</p>
+                      <p className="mt-1 text-xs text-fh-status-error">{errors.address}</p>
                     )}
                   </div>
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                     <div>
-                      <Label htmlFor="city" className="text-[#aaa]">City</Label>
+                      <Label htmlFor="city" className="text-fh-text-muted">City</Label>
                       <Input
                         id="city"
                         placeholder="New York"
@@ -234,14 +229,14 @@ export default function CheckoutPage() {
                         onChange={(e) =>
                           setShipping((s) => ({ ...s, city: e.target.value }))
                         }
-                        className={`bg-[#1a1a1a] border-[#333] text-white placeholder:text-[#666] ${errors.city ? 'border-red-400' : ''}`}
+                        className={`bg-fh-elevated border-fh-input-border text-fh-text placeholder:text-fh-text-muted ${errors.city ? 'border-fh-status-error' : ''}`}
                       />
                       {errors.city && (
-                        <p className="mt-1 text-xs text-red-400">{errors.city}</p>
+                        <p className="mt-1 text-xs text-fh-status-error">{errors.city}</p>
                       )}
                     </div>
                     <div>
-                      <Label htmlFor="state" className="text-[#aaa]">State</Label>
+                      <Label htmlFor="state" className="text-fh-text-muted">State</Label>
                       <Input
                         id="state"
                         placeholder="NY"
@@ -249,16 +244,16 @@ export default function CheckoutPage() {
                         onChange={(e) =>
                           setShipping((s) => ({ ...s, state: e.target.value }))
                         }
-                        className={`bg-[#1a1a1a] border-[#333] text-white placeholder:text-[#666] ${errors.state ? 'border-red-400' : ''}`}
+                        className={`bg-fh-elevated border-fh-input-border text-fh-text placeholder:text-fh-text-muted ${errors.state ? 'border-fh-status-error' : ''}`}
                       />
                       {errors.state && (
-                        <p className="mt-1 text-xs text-red-400">
+                        <p className="mt-1 text-xs text-fh-status-error">
                           {errors.state}
                         </p>
                       )}
                     </div>
                     <div className="col-span-2 sm:col-span-1">
-                      <Label htmlFor="zip" className="text-[#aaa]">ZIP Code</Label>
+                      <Label htmlFor="zip" className="text-fh-text-muted">ZIP Code</Label>
                       <Input
                         id="zip"
                         placeholder="10001"
@@ -266,15 +261,15 @@ export default function CheckoutPage() {
                         onChange={(e) =>
                           setShipping((s) => ({ ...s, zip: e.target.value }))
                         }
-                        className={`bg-[#1a1a1a] border-[#333] text-white placeholder:text-[#666] ${errors.zip ? 'border-red-400' : ''}`}
+                        className={`bg-fh-elevated border-fh-input-border text-fh-text placeholder:text-fh-text-muted ${errors.zip ? 'border-fh-status-error' : ''}`}
                       />
                       {errors.zip && (
-                        <p className="mt-1 text-xs text-red-400">{errors.zip}</p>
+                        <p className="mt-1 text-xs text-fh-status-error">{errors.zip}</p>
                       )}
                     </div>
                   </div>
                   <div>
-                    <Label htmlFor="phone" className="text-[#aaa]">Phone Number</Label>
+                    <Label htmlFor="phone" className="text-fh-text-muted">Phone Number</Label>
                     <Input
                       id="phone"
                       type="tel"
@@ -283,15 +278,15 @@ export default function CheckoutPage() {
                       onChange={(e) =>
                         setShipping((s) => ({ ...s, phone: e.target.value }))
                       }
-                      className={`bg-[#1a1a1a] border-[#333] text-white placeholder:text-[#666] ${errors.phone ? 'border-red-400' : ''}`}
+                      className={`bg-fh-elevated border-fh-input-border text-fh-text placeholder:text-fh-text-muted ${errors.phone ? 'border-fh-status-error' : ''}`}
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-xs text-red-400">{errors.phone}</p>
+                      <p className="mt-1 text-xs text-fh-status-error">{errors.phone}</p>
                     )}
                   </div>
                   <div className="flex justify-end pt-4">
                     <Button
-                      className="bg-white text-black hover:bg-[#e0e0e0]"
+                      className="bg-primary text-primary-foreground hover:opacity-90"
                       onClick={handleNext}
                     >
                       Review Order
@@ -308,17 +303,17 @@ export default function CheckoutPage() {
             <motion.div key="review" {...fadeIn}>
               <div className="space-y-6">
                 {/* Shipping Summary */}
-                <Card className="bg-[#141414] border border-[#222]">
+                <Card className="bg-fh-surface border border-fh-border">
                   <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center justify-between text-base text-white">
+                    <CardTitle className="flex items-center justify-between text-base text-fh-text">
                       <span className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-[#888]" />
+                        <MapPin className="h-4 w-4 text-fh-text-secondary" />
                         Shipping Address
                       </span>
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-[#888] hover:text-white hover:bg-white/5"
+                        className="text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                         onClick={() => setStep(1)}
                       >
                         Edit
@@ -326,7 +321,7 @@ export default function CheckoutPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-[#888]">
+                    <p className="text-sm text-fh-text-secondary">
                       {shipping.name}
                       <br />
                       {shipping.address}
@@ -339,10 +334,10 @@ export default function CheckoutPage() {
                 </Card>
 
                 {/* Order Items */}
-                <Card className="bg-[#141414] border border-[#222]">
+                <Card className="bg-fh-surface border border-fh-border">
                   <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2 text-base text-white">
-                      <Package className="h-4 w-4 text-[#888]" />
+                    <CardTitle className="flex items-center gap-2 text-base text-fh-text">
+                      <Package className="h-4 w-4 text-fh-text-secondary" />
                       Order Items ({items.length})
                     </CardTitle>
                   </CardHeader>
@@ -354,7 +349,7 @@ export default function CheckoutPage() {
                           key={item.id}
                           className="flex items-center gap-4"
                         >
-                          <div className="h-14 w-14 shrink-0 overflow-hidden bg-[#1a1a1a]">
+                          <div className="h-14 w-14 shrink-0 overflow-hidden bg-fh-elevated">
                             {!imgErrors.has(item.id) && p.images?.[0] ? (
                               <img
                                 src={p.images[0]}
@@ -363,20 +358,20 @@ export default function CheckoutPage() {
                                 onError={() => handleImgError(item.id)}
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-[#1a1a1a]">
-                                <Scissors className="h-5 w-5 text-[#444]" />
+                              <div className="flex h-full w-full items-center justify-center bg-fh-elevated">
+                                <Scissors className="h-5 w-5 text-fh-text-tertiary" />
                               </div>
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium text-white line-clamp-1">
+                            <p className="text-sm font-medium text-fh-text line-clamp-1">
                               {p.name}
                             </p>
-                            <p className="text-xs text-[#666]">
+                            <p className="text-xs text-fh-text-muted">
                               ${p.price.toFixed(2)} x {item.quantity} yds
                             </p>
                           </div>
-                          <p className="shrink-0 text-sm font-semibold text-white">
+                          <p className="shrink-0 text-sm font-semibold text-fh-text">
                             ${(p.price * item.quantity).toFixed(2)}
                           </p>
                         </div>
@@ -386,20 +381,20 @@ export default function CheckoutPage() {
                 </Card>
 
                 {/* Totals */}
-                <Card className="bg-[#141414] border border-[#222]">
+                <Card className="bg-fh-surface border border-fh-border">
                   <CardContent className="space-y-2 pt-6">
                     <div className="flex justify-between text-sm">
-                      <span className="text-[#888]">Subtotal</span>
-                      <span className="text-[#888]">${totalPrice.toFixed(2)}</span>
+                      <span className="text-fh-text-secondary">Subtotal</span>
+                      <span className="text-fh-text-secondary">${totalPrice.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-[#888]">Shipping</span>
-                      <span className="text-[#888]">Free</span>
+                      <span className="text-fh-text-secondary">Shipping</span>
+                      <span className="text-fh-text-secondary">Free</span>
                     </div>
-                    <Separator className="bg-[#222]" />
+                    <Separator className="bg-fh-separator" />
                     <div className="flex justify-between">
-                      <span className="text-lg font-semibold text-white">Total</span>
-                      <span className="text-xl font-bold text-white">
+                      <span className="text-lg font-semibold text-fh-text">Total</span>
+                      <span className="text-xl font-bold text-fh-text">
                         ${totalPrice.toFixed(2)}
                       </span>
                     </div>
@@ -409,14 +404,14 @@ export default function CheckoutPage() {
                 <div className="flex justify-between gap-4">
                   <Button
                     variant="ghost"
-                    className="border border-[#333] text-[#888] hover:text-white hover:bg-white/5"
+                    className="border border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                     onClick={() => setStep(1)}
                   >
                     <ArrowLeft className="mr-2 h-4 w-4" />
                     Back
                   </Button>
                   <Button
-                    className="bg-white text-black hover:bg-[#e0e0e0]"
+                    className="bg-primary text-primary-foreground hover:opacity-90"
                     disabled={submitting}
                     onClick={handleSubmit}
                   >
@@ -439,31 +434,31 @@ export default function CheckoutPage() {
               transition={{ duration: 0.5 }}
               className="flex flex-col items-center py-12 text-center"
             >
-              <div className="mb-6 flex h-20 w-20 items-center justify-center bg-[#141414] border border-[#222]">
-                <PartyPopper className="h-10 w-10 text-white" />
+              <div className="mb-6 flex h-20 w-20 items-center justify-center bg-fh-surface border border-fh-border">
+                <PartyPopper className="h-10 w-10 text-fh-text" />
               </div>
-              <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="text-2xl font-bold text-fh-text sm:text-3xl">
                 Order Confirmed!
               </h2>
-              <p className="mt-2 text-[#888]">
+              <p className="mt-2 text-fh-text-secondary">
                 Thank you for your order. We&apos;ll notify you when it ships.
               </p>
-              <div className="mt-6 border border-[#222] bg-[#141414] px-6 py-3">
-                <p className="text-sm text-[#888]">Order Number</p>
-                <p className="text-xl font-bold text-white">
+              <div className="mt-6 border border-fh-border bg-fh-surface px-6 py-3">
+                <p className="text-sm text-fh-text-secondary">Order Number</p>
+                <p className="text-xl font-bold text-fh-text">
                   {orderNumber}
                 </p>
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button
                   variant="ghost"
-                  className="border border-[#333] text-[#888] hover:text-white hover:bg-white/5"
+                  className="border border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                   onClick={() => navigate('buyer-dashboard')}
                 >
                   View My Orders
                 </Button>
                 <Button
-                  className="bg-white text-black hover:bg-[#e0e0e0]"
+                  className="bg-primary text-primary-foreground hover:opacity-90"
                   onClick={() => navigate('marketplace')}
                 >
                   Continue Shopping

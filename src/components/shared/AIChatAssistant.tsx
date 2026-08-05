@@ -135,9 +135,9 @@ export default function AIChatAssistant() {
               'fixed bottom-6 right-6 z-50',
               'flex items-center justify-center',
               'h-14 w-14',
-              'bg-white text-black',
-              'hover:bg-[#e0e0e0]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50',
+              'bg-primary text-primary-foreground',
+              'hover:bg-fh-hover-strong',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
               'transition-colors duration-200',
               'cursor-pointer'
             )}
@@ -159,21 +159,21 @@ export default function AIChatAssistant() {
             className={cn(
               'fixed bottom-6 right-6 z-50',
               'flex flex-col overflow-hidden',
-              'border-l border-[#222] bg-[#111]',
+              'border-l border-fh-border bg-fh-surface',
               'w-[calc(100vw-2rem)] sm:w-[380px] h-[500px]'
             )}
           >
             {/* Header - flex-shrink-0 prevents it from being squeezed */}
-            <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b border-[#222] bg-[#141414]">
+            <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b border-fh-border bg-fh-surface">
               <div className="flex items-center gap-2.5">
-                <div className="flex items-center justify-center h-8 w-8 bg-[#1a1a1a]">
-                  <Sparkles className="h-4 w-4 text-white" />
+                <div className="flex items-center justify-center h-8 w-8 bg-fh-elevated">
+                  <Sparkles className="h-4 w-4 text-primary-foreground" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white leading-tight">
+                  <h3 className="text-sm font-semibold text-fh-text leading-tight">
                     FabricHub AI
                   </h3>
-                  <p className="text-[11px] text-[#888] leading-tight">
+                  <p className="text-[11px] text-fh-text-secondary leading-tight">
                     Marketplace Assistant
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export default function AIChatAssistant() {
                 variant="ghost"
                 size="icon"
                 onClick={toggleChat}
-                className="h-8 w-8 text-[#888] hover:text-white hover:bg-white/5"
+                className="h-8 w-8 text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                 aria-label="Close chat"
               >
                 <X className="h-4 w-4" />
@@ -196,7 +196,7 @@ export default function AIChatAssistant() {
                 'flex-1 min-h-0 overflow-y-auto',
                 'px-4 py-3'
               )}
-              style={{ scrollbarWidth: 'thin', scrollbarColor: '#444 transparent' }}
+              style={{ scrollbarWidth: 'thin', scrollbarColor: 'var(--fh-text-tertiary) transparent' }}
             >
               <div className="space-y-4">
                 {messages.map((msg) => (
@@ -215,8 +215,8 @@ export default function AIChatAssistant() {
                       className={cn(
                         'flex-shrink-0 flex items-center justify-center h-7 w-7 text-xs font-medium mt-0.5',
                         msg.role === 'assistant'
-                          ? 'bg-[#1a1a1a] text-[#888]'
-                          : 'bg-[#1a1a1a] text-[#888]'
+                          ? 'bg-fh-elevated text-fh-text-secondary'
+                          : 'bg-fh-elevated text-fh-text-secondary'
                       )}
                     >
                       {msg.role === 'assistant' ? (
@@ -231,8 +231,8 @@ export default function AIChatAssistant() {
                       className={cn(
                         'max-w-[80%] px-3.5 py-2.5 text-sm leading-relaxed',
                         msg.role === 'assistant'
-                          ? 'bg-[#1a1a1a] text-white'
-                          : 'bg-white text-black'
+                          ? 'bg-fh-elevated text-fh-text'
+                          : 'bg-primary text-primary-foreground'
                       )}
                     >
                       <p className="whitespace-pre-wrap break-words">{msg.content}</p>
@@ -240,8 +240,8 @@ export default function AIChatAssistant() {
                         className={cn(
                           'text-[10px] mt-1',
                           msg.role === 'assistant'
-                            ? 'text-[#666]'
-                            : 'text-[#888]'
+                            ? 'text-fh-text-muted'
+                            : 'text-fh-text-secondary'
                         )}
                       >
                         {msg.timestamp.toLocaleTimeString([], {
@@ -260,13 +260,13 @@ export default function AIChatAssistant() {
                     animate={{ opacity: 1, y: 0 }}
                     className="flex gap-2.5"
                   >
-                    <div className="flex-shrink-0 flex items-center justify-center h-7 w-7 bg-[#1a1a1a] text-[#888]">
+                    <div className="flex-shrink-0 flex items-center justify-center h-7 w-7 bg-fh-elevated text-fh-text-secondary">
                       <Bot className="h-4 w-4" />
                     </div>
-                    <div className="bg-[#1a1a1a] px-4 py-3">
+                    <div className="bg-fh-elevated px-4 py-3">
                       <div className="flex items-center gap-1.5">
-                        <Loader2 className="h-3.5 w-3.5 text-[#666] animate-spin" />
-                        <span className="text-xs text-[#666]">
+                        <Loader2 className="h-3.5 w-3.5 text-fh-text-muted animate-spin" />
+                        <span className="text-xs text-fh-text-muted">
                           Thinking...
                         </span>
                       </div>
@@ -278,8 +278,8 @@ export default function AIChatAssistant() {
 
             {/* Suggestion Chips - flex-shrink-0 keeps it pinned */}
             {messages.length <= 1 && !isLoading && (
-              <div className="flex-shrink-0 px-4 py-2 border-t border-[#222] bg-[#111]">
-                <p className="text-[11px] text-[#666] mb-2 font-medium">
+              <div className="flex-shrink-0 px-4 py-2 border-t border-fh-border bg-fh-surface">
+                <p className="text-[11px] text-fh-text-muted mb-2 font-medium">
                   Quick suggestions
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -289,8 +289,8 @@ export default function AIChatAssistant() {
                       onClick={() => handleSuggestionClick(chip)}
                       className={cn(
                         'text-[11px] leading-tight px-2.5 py-1.5',
-                        'border border-[#333] text-[#888]',
-                        'hover:bg-white/5',
+                        'border border-fh-input-border text-fh-text-secondary',
+                        'hover:bg-fh-hover',
                         'transition-colors duration-150 cursor-pointer',
                         'text-left'
                       )}
@@ -305,7 +305,7 @@ export default function AIChatAssistant() {
             {/* Input Area - flex-shrink-0 keeps it always visible */}
             <form
               onSubmit={handleSubmit}
-              className="flex-shrink-0 flex items-end gap-2 border-t border-[#222] bg-[#111] px-3 py-2.5"
+              className="flex-shrink-0 flex items-end gap-2 border-t border-fh-border bg-fh-surface px-3 py-2.5"
             >
               <textarea
                 ref={inputRef}
@@ -315,9 +315,9 @@ export default function AIChatAssistant() {
                 placeholder="Ask about fabrics..."
                 rows={1}
                 className={cn(
-                  'flex-1 resize-none border border-[#333] bg-[#1a1a1a] px-3 py-2 text-sm text-white',
-                  'placeholder:text-[#666]',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:border-[#555]',
+                  'flex-1 resize-none border border-fh-input-border bg-fh-elevated px-3 py-2 text-sm text-fh-text',
+                  'placeholder:text-fh-text-muted',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:border-ring',
                   'transition-all duration-150',
                   'min-h-[36px] max-h-[100px]'
                 )}
@@ -338,7 +338,7 @@ export default function AIChatAssistant() {
                 disabled={!input.trim() || isLoading}
                 className={cn(
                   'h-9 w-9 flex-shrink-0',
-                  'bg-white text-black hover:bg-[#e0e0e0]',
+                  'bg-primary text-primary-foreground hover:opacity-90',
                   'disabled:opacity-40 disabled:cursor-not-allowed',
                   'transition-all duration-150'
                 )}

@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
@@ -77,23 +76,23 @@ export default function CartPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <Skeleton className="mb-8 h-8 w-32 bg-[#1a1a1a]" />
+        <Skeleton className="mb-8 h-8 w-32 bg-fh-elevated" />
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
             {Array.from({ length: 2 }).map((_, i) => (
-              <Card key={i} className="bg-[#141414] border border-[#222]">
+              <Card key={i} className="bg-fh-surface border border-fh-border">
                 <CardContent className="flex gap-4 p-4">
-                  <Skeleton className="h-24 w-24 shrink-0 bg-[#1a1a1a]" />
+                  <Skeleton className="h-24 w-24 shrink-0 bg-fh-elevated" />
                   <div className="flex-1 space-y-2">
-                    <Skeleton className="h-5 w-3/4 bg-[#1a1a1a]" />
-                    <Skeleton className="h-4 w-1/4 bg-[#1a1a1a]" />
-                    <Skeleton className="h-8 w-32 bg-[#1a1a1a]" />
+                    <Skeleton className="h-5 w-3/4 bg-fh-elevated" />
+                    <Skeleton className="h-4 w-1/4 bg-fh-elevated" />
+                    <Skeleton className="h-8 w-32 bg-fh-elevated" />
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
-          <Skeleton className="h-64 bg-[#141414] border border-[#222] lg:col-span-1" />
+          <Skeleton className="h-64 bg-fh-surface border border-fh-border lg:col-span-1" />
         </div>
       </div>
     )
@@ -107,15 +106,15 @@ export default function CartPage() {
           animate={{ opacity: 1, scale: 1 }}
           className="text-center"
         >
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center bg-[#141414] border border-[#222]">
-            <ShoppingBag className="h-10 w-10 text-[#444]" />
+          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center bg-fh-surface border border-fh-border">
+            <ShoppingBag className="h-10 w-10 text-fh-text-tertiary" />
           </div>
-          <h2 className="text-xl font-semibold text-white">Your cart is empty</h2>
-          <p className="mt-2 text-[#888]">
+          <h2 className="text-xl font-semibold text-fh-text">Your cart is empty</h2>
+          <p className="mt-2 text-fh-text-secondary">
             Discover our premium fabrics and add items to get started.
           </p>
           <Button
-            className="mt-6 bg-white text-black hover:bg-[#e0e0e0]"
+            className="mt-6 bg-primary text-primary-foreground hover:opacity-90"
             onClick={() => navigate('marketplace')}
           >
             Browse Fabrics
@@ -127,13 +126,13 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <motion.div {...fadeIn}>
-          <h1 className="text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="text-2xl font-bold text-fh-text sm:text-3xl">
             Shopping Cart
           </h1>
-          <p className="mt-1 text-sm text-[#888]">
+          <p className="mt-1 text-sm text-fh-text-secondary">
             {totalItems} item{totalItems !== 1 ? 's' : ''} in your cart
           </p>
         </motion.div>
@@ -151,11 +150,11 @@ export default function CartPage() {
               const lineTotal = p.price * item.quantity
               return (
                 <motion.div key={item.id} variants={fadeIn}>
-                  <Card className="bg-[#141414] border border-[#222]">
+                  <Card className="bg-fh-surface border border-fh-border">
                     <CardContent className="flex gap-4 p-4 sm:gap-6 sm:p-6">
                       {/* Image */}
                       <div
-                        className="h-24 w-24 shrink-0 cursor-pointer overflow-hidden bg-[#1a1a1a] sm:h-28 sm:w-28"
+                        className="h-24 w-24 shrink-0 cursor-pointer overflow-hidden bg-fh-elevated sm:h-28 sm:w-28"
                         onClick={() =>
                           navigate('product-detail', { slug: p.slug })
                         }
@@ -168,8 +167,8 @@ export default function CartPage() {
                             onError={() => handleImgError(item.id)}
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-[#1a1a1a]">
-                            <Scissors className="h-8 w-8 text-[#444]" />
+                          <div className="flex h-full w-full items-center justify-center bg-fh-elevated">
+                            <Scissors className="h-8 w-8 text-fh-text-tertiary" />
                           </div>
                         )}
                       </div>
@@ -179,29 +178,29 @@ export default function CartPage() {
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <h3
-                              className="cursor-pointer font-semibold text-white hover:text-[#ccc] line-clamp-1"
+                              className="cursor-pointer font-semibold text-fh-text hover:text-fh-text-secondary line-clamp-1"
                               onClick={() =>
                                 navigate('product-detail', { slug: p.slug })
                               }
                             >
                               {p.name}
                             </h3>
-                            <p className="mt-0.5 text-sm text-[#888]">
+                            <p className="mt-0.5 text-sm text-fh-text-secondary">
                               ${p.price.toFixed(2)} / yd
                             </p>
                           </div>
-                          <p className="shrink-0 text-lg font-bold text-white">
+                          <p className="shrink-0 text-lg font-bold text-fh-text">
                             ${lineTotal.toFixed(2)}
                           </p>
                         </div>
 
                         <div className="mt-auto flex items-center justify-between pt-3">
                           {/* Quantity Controls */}
-                          <div className="flex items-center gap-0 border border-[#333]">
+                          <div className="flex items-center gap-0 border border-fh-input-border">
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-[#888] hover:text-white hover:bg-white/5"
+                              className="h-8 w-8 text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                               onClick={() =>
                                 handleUpdateQty(item.id, item.quantity - 1)
                               }
@@ -211,13 +210,13 @@ export default function CartPage() {
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </Button>
-                            <span className="w-10 text-center text-sm font-medium text-white">
+                            <span className="w-10 text-center text-sm font-medium text-fh-text">
                               {updating === item.id ? '...' : item.quantity}
                             </span>
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-[#888] hover:text-white hover:bg-white/5"
+                              className="h-8 w-8 text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                               onClick={() =>
                                 handleUpdateQty(item.id, item.quantity + 1)
                               }
@@ -231,7 +230,7 @@ export default function CartPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="text-[#666] hover:text-red-400 hover:bg-transparent"
+                            className="text-fh-text-muted hover:text-fh-status-error hover:bg-transparent"
                             onClick={() => handleRemove(item.id)}
                             disabled={removing === item.id}
                           >
@@ -252,28 +251,28 @@ export default function CartPage() {
               {...fadeIn}
               className="sticky top-8"
             >
-              <Card className="bg-[#141414] border border-[#222]">
+              <Card className="bg-fh-surface border border-fh-border">
                 <CardHeader>
-                  <CardTitle className="text-lg text-white">Order Summary</CardTitle>
+                  <CardTitle className="text-lg text-fh-text">Order Summary</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex justify-between text-sm">
-                    <span className="text-[#888]">Subtotal</span>
-                    <span className="font-medium text-[#888]">${totalPrice.toFixed(2)}</span>
+                    <span className="text-fh-text-secondary">Subtotal</span>
+                    <span className="font-medium text-fh-text-secondary">${totalPrice.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-[#888]">Estimated Shipping</span>
-                    <span className="font-medium text-[#888]">Free</span>
+                    <span className="text-fh-text-secondary">Estimated Shipping</span>
+                    <span className="font-medium text-fh-text-secondary">Free</span>
                   </div>
-                  <Separator className="bg-[#222]" />
+                  <Separator className="bg-fh-separator" />
                   <div className="flex justify-between">
-                    <span className="font-semibold text-white">Total</span>
-                    <span className="text-xl font-bold text-white">
+                    <span className="font-semibold text-fh-text">Total</span>
+                    <span className="text-xl font-bold text-fh-text">
                       ${totalPrice.toFixed(2)}
                     </span>
                   </div>
                   <Button
-                    className="mt-4 w-full bg-white text-black hover:bg-[#e0e0e0]"
+                    className="mt-4 w-full bg-primary text-primary-foreground hover:opacity-90"
                     size="lg"
                     onClick={() => navigate('checkout')}
                   >
@@ -282,7 +281,7 @@ export default function CartPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    className="w-full border border-[#333] text-[#888] hover:text-white hover:bg-white/5"
+                    className="w-full border border-fh-input-border text-fh-text-secondary hover:text-fh-text hover:bg-fh-hover"
                     onClick={() => navigate('marketplace')}
                   >
                     Continue Shopping
@@ -294,16 +293,16 @@ export default function CartPage() {
         </div>
 
         {/* Order Summary - Mobile (sticky bottom) */}
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#222] bg-[#141414] p-4 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-fh-border bg-fh-surface p-4 lg:hidden">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-[#888]">Total</p>
-              <p className="text-xl font-bold text-white">
+              <p className="text-sm text-fh-text-secondary">Total</p>
+              <p className="text-xl font-bold text-fh-text">
                 ${totalPrice.toFixed(2)}
               </p>
             </div>
             <Button
-              className="bg-white text-black hover:bg-[#e0e0e0]"
+              className="bg-primary text-primary-foreground hover:opacity-90"
               size="lg"
               onClick={() => navigate('checkout')}
             >
