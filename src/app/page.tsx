@@ -130,7 +130,7 @@ function Header() {
         {/* Logo */}
         <button
           onClick={() => navigate('landing')}
-          className="flex items-center gap-2"
+          className="flex cursor-pointer items-center gap-2"
         >
           <div
             className="flex h-8 w-8 items-center justify-center bg-primary"

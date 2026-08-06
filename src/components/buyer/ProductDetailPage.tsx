@@ -203,7 +203,7 @@ export default function ProductDetailPage() {
             className="flex flex-col"
           >
             <Badge className="mb-3 w-fit bg-fh-elevated text-fh-text-secondary border border-fh-input-border hover:bg-fh-elevated">
-              {typeof product.category === 'object' ? product.category?.name : product.category}
+              {product.categoryName || product.category}
             </Badge>
             <h1 className="text-2xl font-bold text-fh-text sm:text-3xl">
               {product.name}

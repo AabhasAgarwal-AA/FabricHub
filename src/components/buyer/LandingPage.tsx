@@ -156,7 +156,7 @@ export default function LandingPage() {
             initial="initial"
             animate="animate"
           >
-            {featuredProducts.slice(0, 8).map((product) => (
+            {featuredProducts.slice(0, 4).map((product) => (
               <motion.div key={product.id} variants={fadeIn}>
                 <Card
                   className="group cursor-pointer overflow-hidden border-fh-border bg-fh-surface transition-colors hover:border-fh-input-border"
@@ -184,7 +184,8 @@ export default function LandingPage() {
                   </div>
                   <CardContent className="p-4">
                     <Badge variant="secondary" className="mb-2 rounded-none border-fh-input-border bg-fh-elevated text-xs text-fh-text-secondary">
-                      {typeof product.category === 'object' ? product.category?.name : product.category}
+                      {/* {typeof product.category === 'object' ? product.category?.name : product.category} */}
+                      {product.category}
                     </Badge>
                     <h3 className="font-semibold text-fh-text line-clamp-1">
                       {product.name}

@@ -65,7 +65,19 @@ export const useMarketplaceStore = create<MarketplaceState>((set, get) => ({
       const res = await fetch(`/api/products?${params.toString()}`)
       const data = await res.json()
       if (!res.ok) throw new Error(data.message || 'Fetch products failed')
-      const products: Product[] = data.products ?? []
+      const raw = data.products ?? []
+      const products: Product[] = raw.map((p: Record<string, unknown>) => ({
+        id: p.id,
+        name: p.name,
+        slug: p.slug,
+        price: p.price,
+        images: p.images,
+        category: p.categoryName || p.category,
+        featured: p.isFeatured ?? p.featured,
+        stock: p.stock,
+        moq: p.moq,
+        colors: p.colors,
+      }))
       set({
         products,
         featuredProducts: products.filter((p) => p.featured),
