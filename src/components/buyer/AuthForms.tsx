@@ -32,7 +32,8 @@ export default function AuthForms() {
     useAuthStore()
   const { toast } = useToast()
 
-  const [isLogin, setIsLogin] = useState(true)
+  const startInRegister = !!pageData?.defaultRole
+  const [isLogin, setIsLogin] = useState(!startInRegister)
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
