@@ -16,8 +16,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "FabricHub - B2B Fabric Marketplace",
-  description: "Discover premium fabrics from trusted suppliers. AI-powered B2B marketplace for buyers and suppliers.",
-  keywords: ["FabricHub", "fabrics", "B2B marketplace", "textiles", "wholesale", "cotton", "silk", "linen"],
+  description:
+    "Discover premium fabrics from trusted suppliers. AI-powered B2B marketplace for buyers and suppliers.",
+  keywords: [
+    "FabricHub",
+    "fabrics",
+    "B2B marketplace",
+    "textiles",
+    "wholesale",
+    "cotton",
+    "silk",
+    "linen",
+  ],
   authors: [{ name: "FabricHub" }],
   icons: {},
   openGraph: {
@@ -45,8 +55,8 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           {children}
